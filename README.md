@@ -120,6 +120,29 @@ Publishing does not execute product procedures or change article review metadata
 The current draft labels, technical-verification notices and `noindex,nofollow`
 metadata remain intentional until separately updated.
 
+### Preparing DA content locally
+
+Run `npm run prepare:da` to generate an ignored `.da-export/` bundle. This command
+does not upload, refresh preview or publish anything, and leaves Studio's authored
+pages and EDS block/section structure unchanged.
+
+The manifest lists **assets first, then pages**. When remote changes are authorized,
+upload only the manifest's listed files under `source/` to the same relative
+paths in the DA Source API.
+In particular, local `content/images/` files must land at `/content/images/` in DA,
+not `/images/`. Exported pages use absolute `content.da.live` image URLs so DA and
+EDS can resolve them independently of GitHub code delivery. The bundle includes
+all authored HTML and image files, excluding Studio state and credentials.
+Missing referenced images stop the export rather than producing a partial bundle.
+Blocks, scripts, styles, icons and the blog registry remain code assets delivered
+from GitHub, not DA pages.
+
+Uploading HTML alone is insufficient: images existing on the code preview host
+does not make them available to DA's content-processing pipeline. After an
+authorized media/page upload, refresh the affected previews and verify rendered
+images have a nonzero natural width and that plain HTML contains no `about:error`
+image sources; successful HTTP status checks alone do not catch this failure.
+
 ## Documentation
 
 Before using the aem-boilerplate, we recommend you to go through the documentation on https://www.aem.live/docs/ and more specifically:

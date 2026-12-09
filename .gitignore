@@ -18,3 +18,4 @@ helix-importer-ui
 .hlx/.da-token*.json
 *.log
 content/.aem-studio*
+.da-export/

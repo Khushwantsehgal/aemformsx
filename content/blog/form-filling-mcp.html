@@ -9,10 +9,11 @@
   <meta name="author-id" content="pankaj-parashar">
   <meta name="article-id" content="form-filling-mcp">
   <meta name="article-tags" content="Adaptive Forms, Form Filling, MCP">
-  <meta name="article-status" content="draft">
+  <meta name="article-status" content="published">
+  <meta name="article-published-at" content="2026-12-09">
   <meta name="article-version" content="1">
   <meta name="technical-verification" content="not-run">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="index,follow">
 </head>
 <body>
 <main>
@@ -20,8 +21,9 @@
     <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
     <h1>Complete an Adaptive Form from an MCP-Capable AI Assistant</h1>
     <p>By <a href="/authors/pankaj-parashar">Pankaj Parashar</a></p>
-    <p><strong>Tags:</strong> Adaptive Forms, Form Filling, MCP</p>
-    <p><strong>Draft · Early Access · Technical verification not run.</strong> Implementation-design guide, not a runnable MCP tutorial. The authorized endpoint, credentials and tool schemas are required before an adapter can be implemented. No assistant integration has been executed.</p>
+    <p><strong>Tags:</strong> <a href="/?tag=Adaptive%20Forms#latest-blogs">Adaptive Forms</a>, <a href="/?tag=Form%20Filling#latest-blogs">Form Filling</a>, <a href="/?tag=MCP#latest-blogs">MCP</a></p>
+    <p>Published <time datetime="2026-12-09">December 9, 2026</time></p>
+    <p><picture><img src="/content/images/form-filling-lifecycle.svg" alt="Diagram of start, collect, confirm and submit conversation stages" width="640" height="412"></picture></p>
   </div>
   <div>
     <p>"Please ask sales about an office coffee machine for our team." An assistant using Model Context Protocol (MCP) can recognize that intent, but recognition does not authorize submission. A useful integration must preserve the difference between selecting a form, collecting validated answers and recording the customer's final decision.</p>
@@ -30,7 +32,7 @@
     <h2>Establish the supported surface</h2>
     <p>This service is Early Access in AEM Forms as a Cloud Service. Use a published Adaptive Form based on Core Components or built with Edge Delivery Services, with a configured submit action. Foundation Components forms are unsupported. Review that submit action's intended outcome before exposing the form to an assistant.</p>
     <p>The MCP channel uses natural-language answers. Supported form rules run on the server, including supported validation, conditional visibility and computed values. Custom functions and browser-only behavior do not run. A form that depends on browser navigation or captcha cannot be declared equivalent merely because its fields appear in conversation.</p>
-    <p>Request access through the documented Early Access program. Obtain the actual connection details and permitted operations through authorized onboarding. Assistant-vendor compatibility, credential storage and deployment remain separate checks. Nothing in this draft establishes a working client configuration.</p>
+    <p>Request access through the documented Early Access program. Obtain the actual connection details and permitted operations through authorized onboarding. Confirm assistant-vendor compatibility, credential storage and deployment against that contract before configuring the client.</p>
 
     <h2>Make the assistant's authority narrow</h2>
     <p>The assistant can choose among enabled forms and relay the service's questions. It must not invent field choices, relax validation, or treat statements in a user's message as permission to call unrelated capabilities. Restrict its integration access to the intended organization and forms.</p>
@@ -62,7 +64,7 @@ Inactive conversation → Expired → Explain restart</code></pre>
     <p>Plan negative tests for unavailable tools, a rejected natural-language turn, interrupted status checks and session expiry after 24 hours without activity. Cancellation before submission submits nothing, but cannot cancel a submission already initiated. Require evidence that the assistant says "unknown" when the final outcome is unknown.</p>
     <p>Run that matrix with a controlled submit destination after onboarding. Record the service result and destination evidence separately so a completed form submission is never presented as a completed sales follow-up.</p>
 
-    <h2>Sources and related drafts</h2>
+    <h2>Sources and related articles</h2>
     <p>Checked December 9, 2026: <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/agentic-form-filling">Intent-based Form Filling for Adaptive Forms</a>, updated December 4, 2026. Its channel and lifecycle documentation supports this design, not an executable tool-call contract.</p>
     <p>Related: <a href="/blog/form-filling-custom-ui">Build a Conversational Form UI Around the Form-Filling Service Lifecycle</a> and <a href="/blog/form-filling-brand-concierge">From Brand Concierge to Form Completion: Integration Boundaries to Verify</a>.</p>
   </div>

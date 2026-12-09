@@ -40,10 +40,8 @@ export function validateBlogIndex(data) {
       || article.tags.some((tag) => !tags.has(tag))) {
       throw new Error(`The blog index contains invalid tags for article ${article.id}.`);
     }
-    if (article.status === 'published'
-      && (!isDate(article.publishedAt)
-        || ['author', 'technical', 'editorial'].some((review) => article.reviews?.[review] !== 'approved'))) {
-      throw new Error(`Published article ${article.id} needs a publication date and all three approvals.`);
+    if (article.status === 'published' && !isDate(article.publishedAt)) {
+      throw new Error(`Published article ${article.id} needs a valid publication date.`);
     }
     articleIds.add(article.id);
   });

@@ -9,10 +9,11 @@
   <meta name="author-id" content="neeraj-garg">
   <meta name="article-id" content="coworker-adaptive-form">
   <meta name="article-tags" content="Adaptive Forms, Coworker, Rule Editor, Form Data Model">
-  <meta name="article-status" content="draft">
+  <meta name="article-status" content="published">
+  <meta name="article-published-at" content="2026-12-09">
   <meta name="article-version" content="1">
   <meta name="technical-verification" content="not-run">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="index,follow">
 </head>
 <body>
   <main>
@@ -20,8 +21,9 @@
       <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
       <h1>From Brief to Reviewed Adaptive Form with Coworker</h1>
       <p>By <a href="/authors/neeraj-garg">Neeraj Garg</a></p>
-      <p><strong>Tags:</strong> Adaptive Forms, Coworker, Rule Editor, Form Data Model</p>
-      <p><strong>Draft · Version 1 · Technical verification: not run.</strong> Documentation-informed workflow only. No live AEM access, form creation, integration calls, or submission tests were performed. All example requirements and prompts are synthetic.</p>
+      <p><strong>Tags:</strong> <a href="/?tag=Adaptive%20Forms#latest-blogs">Adaptive Forms</a>, <a href="/?tag=Coworker#latest-blogs">Coworker</a>, <a href="/?tag=Rule%20Editor#latest-blogs">Rule Editor</a>, <a href="/?tag=Form%20Data%20Model#latest-blogs">Form Data Model</a></p>
+      <p>Published <time datetime="2026-12-09">December 9, 2026</time></p>
+      <p><picture><img src="/content/images/coworker-authoring.svg" alt="Diagram connecting a brief, form authoring and human review" width="640" height="412"></picture></p>
     </div>
     <div>
       <p>Coworker in AEM Forms as a Cloud Service can create and edit Core Components and Edge Delivery Services forms from a brief. Treat the result as an authoring change to review, not proof that validation, integration or submission works.</p>
@@ -33,7 +35,7 @@
       <p>The documented prerequisites are a valid Experience Manager Forms license and completed Cloud Service Forms onboarding. Confirm Coworker Chat access on the intended environment rather than assuming a license establishes access. Supply the actual author URL and choose Core Components or Edge Delivery Services. Creation and editing support both. Coworker's page-embedding capability is EDS-only.</p>
       <p>Keep this exercise in an authorized nonproduction environment with synthetic data. The documentation says Coworker discovers available templates and themes. Review the selected result against your project's requirements instead of assuming it found a suitable design. This authoring workflow is separate from customer-facing Intent-based Form Filling.</p>
       <h2>Create a small form, then inspect it</h2>
-      <p>Substitute your authorized environment details when preparing this prompt. It is an authoring example, not a command executed for this draft.</p>
+      <p>Substitute your authorized environment details when preparing this synthetic authoring example.</p>
       <pre><code>Create a Core Components Adaptive Form named Equipment onboarding
 on the agreed nonproduction author environment.
 Create Identity with Employee name, Work email, Start date,
@@ -50,14 +52,14 @@ Keep the Identity panel and other rules unchanged.</code></pre>
       <p>Coworker can use developer-created custom functions, but does not create those functions. If address normalization requires one, have a developer supply and test it first. Coworker cannot delete rules and edits only one field's rule at a time. Use the Rule Editor for deletion. Checkbox values and repeatable-panel preview behavior also require particular attention under the documented limitations.</p>
       <h2>Keep lookup services separate from submission</h2>
       <p>An optional office lookup should name an already configured FDM operation, its event, input mapping, response fields, and failure behavior. A successful lookup does not configure submission. For a new REST integration created through Coworker, the call runs in the browser: the API must be unauthenticated and allow CORS from the form host. Do not paste credentials into chat or remove authentication to fit this route.</p>
-      <p>Configure authenticated APIs through the documented Rule Editor integration configuration. Editing a shared REST integration affects every consuming form, so review those dependencies before changing mappings or endpoints. This draft supplies no endpoint or invented API contract.</p>
+      <p>Configure authenticated APIs through the documented Rule Editor integration configuration. Editing a shared REST integration affects every consuming form, so review those dependencies before changing mappings or endpoints. Use your environment's authorized endpoint and API contract.</p>
       <h2>Verify the destination before accepting the form</h2>
       <pre><code>Configure Equipment onboarding to use the administrator-approved
 test submission connector. Identify any missing configuration
 before applying the change.</code></pre>
       <p>The connector must already exist in Experience Manager. A form has one active submit action, and selecting another replaces it. Multiple destinations require a separately built custom action. Email also needs configured SMTP. Confirm the selected destination and required connector details with its owner.</p>
-      <p>In a later authorized test, submit a synthetic record and inspect the destination for the expected fields. Exercise a destination failure and inspect the user-facing result. Neither a success message nor a chat confirmation proves downstream receipt. Record fragment edits, wizard migration, or other unsupported work as manual follow-up. Publication must wait for these checks and editorial review.</p>
-      <h2>Sources and related drafts</h2>
+      <p>In an authorized test, submit a synthetic record and inspect the destination for the expected fields. Exercise a destination failure and inspect the user-facing result. Neither a success message nor a chat confirmation proves downstream receipt. Record fragment edits, wizard migration, or other unsupported work as manual follow-up.</p>
+      <h2>Sources and related articles</h2>
       <p>Source checked December 9, 2026: Adobe's <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/forms-use-cases">Forms agentic capabilities</a>, including prerequisites, guidelines replacement, integration requirements, submission configuration, and limitations. Documentation checks do not establish tenant entitlement or runtime behavior.</p>
       <p>For print-document authoring, read <a href="/blog/coworker-ic-creation">Create an Interactive Communication from an Approved Brief or PDF with Coworker</a> and <a href="/blog/coworker-ic-targeted-edit">Add a Data-Bound Section to an IC Without Rebuilding the Document</a>. Their save and rule boundaries differ from Adaptive Forms.</p>
     </div>

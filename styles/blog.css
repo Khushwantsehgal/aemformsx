@@ -305,13 +305,29 @@
   list-style: none;
 }
 
-.cards.blog .cards-tags li {
-  padding: 3px 8px;
+.cards.blog .cards-tag {
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid transparent;
   border-radius: 4px;
   background: #f0f3f6;
   color: #454d58;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 18px;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.cards.blog .cards-tag:hover {
+  background: #e3eaf2;
+}
+
+.cards.blog .cards-tag[aria-pressed='true'] {
+  border-color: #145ac4;
+  background: #eaf2ff;
+  color: #124da8;
 }
 
 .cards.blog .cards-summary-toggle {

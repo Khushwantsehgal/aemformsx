@@ -9,10 +9,11 @@
   <meta name="author-id" content="anurag-sharma">
   <meta name="article-id" content="form-filling-brand-concierge">
   <meta name="article-tags" content="Adaptive Forms, Form Filling, Brand Concierge">
-  <meta name="article-status" content="draft">
+  <meta name="article-status" content="published">
+  <meta name="article-published-at" content="2026-12-09">
   <meta name="article-version" content="1">
   <meta name="technical-verification" content="not-run">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="index,follow">
 </head>
 <body>
 <main>
@@ -20,8 +21,9 @@
     <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
     <h1>From Brand Concierge to Form Completion: Integration Boundaries to Verify</h1>
     <p>By <a href="/authors/anurag-sharma">Anurag Sharma</a></p>
-    <p><strong>Tags:</strong> Adaptive Forms, Form Filling, Brand Concierge</p>
-    <p><strong>Draft · Early Access · Technical verification not run.</strong> Architecture and readiness guidance only. The exact Brand Concierge connector and integration procedure are unverified. No product scenario has been executed.</p>
+    <p><strong>Tags:</strong> <a href="/?tag=Adaptive%20Forms#latest-blogs">Adaptive Forms</a>, <a href="/?tag=Form%20Filling#latest-blogs">Form Filling</a>, <a href="/?tag=Brand%20Concierge#latest-blogs">Brand Concierge</a></p>
+    <p>Published <time datetime="2026-12-09">December 9, 2026</time></p>
+    <p><picture><img src="/content/images/form-filling-lifecycle.svg" alt="Diagram of start, collect, confirm and submit conversation stages" width="640" height="412"></picture></p>
   </div>
   <div>
     <p>A visitor researching office equipment asks a brand assistant for a sales follow-up. The conversation already contains product preferences. Before those preferences become a submitted lead, someone must decide which form applies, which details may cross the product boundary, and what counts as completion.</p>
@@ -58,7 +60,7 @@ Correction to rehearse: team size changes to 42</code></pre>
     <p>Then agree on failure acceptance checks. A canceled conversation before submission must submit nothing. After submission starts, cancellation is unavailable. A session expires after 24 hours without activity, so an expired conversation needs an explicit restart rather than a claim that its answers were recovered. Test a service failure and an uncertain submission result without automatically creating a second lead.</p>
     <p>A follow-up hands-on guide needs connector evidence, an authorized test environment and recorded results for correction, confirmation, asynchronous status, expiry and failure. Until those gates are met, keep the proposed handoff in architecture review and retain an approved existing enquiry route.</p>
 
-    <h2>Sources and related drafts</h2>
+    <h2>Sources and related articles</h2>
     <p>Sources checked December 9, 2026: <a href="https://business.adobe.com/blog/introducing-agentic-innovations-adobe-experience-manager-forms">Adobe announcement, April 20, 2026</a>, <a href="https://experienceleague.adobe.com/en/docs/brand-concierge/content/documentation/skills-and-integrations">Brand Concierge Skills and Integrations Framework</a> and <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/agentic-form-filling">Intent-based Form Filling guide</a>. Announcement language is not an integration contract.</p>
     <p>Related: <a href="/blog/form-filling-mcp">Complete an Adaptive Form from an MCP-Capable AI Assistant</a> and <a href="/blog/form-filling-custom-ui">Build a Conversational Form UI Around the Form-Filling Service Lifecycle</a>.</p>
   </div>

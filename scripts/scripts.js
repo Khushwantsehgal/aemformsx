@@ -173,6 +173,10 @@ async function loadEager(doc) {
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    if (classList.contains('forms-article')) {
+      const { default: decorateArticle } = await import('./article.js');
+      await decorateArticle(main);
+    }
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }

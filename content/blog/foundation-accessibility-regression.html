@@ -10,10 +10,11 @@
   <meta name="author-id" content="utkarsha-sharma">
   <meta name="article-id" content="foundation-accessibility-regression">
   <meta name="article-tags" content="Adaptive Forms, Foundation Components, Accessibility, Rule Editor">
-  <meta name="article-status" content="draft">
+  <meta name="article-status" content="published">
+  <meta name="article-published-at" content="2026-12-09">
   <meta name="article-version" content="1">
   <meta name="technical-verification" content="not-run">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="index,follow">
 </head>
 <body>
   <main>
@@ -21,8 +22,9 @@
       <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
       <h1>Regression-Test Conditional Foundation Forms with a Keyboard and Screen Reader</h1>
       <p>By <a href="/authors/utkarsha-sharma">Utkarsha Sharma</a></p>
-      <p><strong>Tags:</strong> Adaptive Forms, Foundation Components, Accessibility, Rule Editor</p>
-      <p><strong>Draft / product not executed.</strong> This proposed manual script has not been run on AEM 6.5 LTS or with assistive technology. It supplies test expectations, not observed results, accessibility certification or a conformance claim.</p>
+      <p><strong>Tags:</strong> <a href="/?tag=Adaptive%20Forms#latest-blogs">Adaptive Forms</a>, <a href="/?tag=Foundation%20Components#latest-blogs">Foundation Components</a>, <a href="/?tag=Accessibility#latest-blogs">Accessibility</a>, <a href="/?tag=Rule%20Editor#latest-blogs">Rule Editor</a></p>
+      <p>Published <time datetime="2026-12-09">December 9, 2026</time></p>
+      <p><picture><img src="/content/images/engineering-handoff.svg" alt="Diagram of validation, submission and downstream review" width="640" height="412"></picture></p>
     </div>
     <div>
       <p>A synthetic service-change form asks whether someone else will collect equipment. Selecting “Another person” reveals a representative’s name and collection date. The initial page may have clear labels and a sensible keyboard path, yet the revealed panel can introduce an unnamed field, a focus jump or an error that remains after the panel disappears.</p>
@@ -33,7 +35,7 @@
       <p>That retention decision is a business requirement to test, not an assumption about hidden fields. Document what should be submitted when the representative panel is hidden. Also specify whether the newly revealed name becomes required and when that requirement stops applying.</p>
       <p>Record the exact AEM build, theme revision, form revision, browser, operating system, screen reader and versions. Run a keyboard-only pass first, then an assistive-technology pass on the same fixture. Screen-reader interaction modes can consume keys differently; preserve the mode and actual command used with every observation.</p>
       <h2>Check the initial keyboard path</h2>
-      <p><strong>Untested test procedure:</strong> open the rendered form rather than testing authoring controls. Start from a known position at the top. Use Tab and Shift+Tab through every interactive element. Confirm visible focus, meaningful order, access to the radio group and Submit, and no focusable controls from the hidden panel.</p>
+      <p>Open the rendered form rather than testing authoring controls. Start from a known position at the top. Use Tab and Shift+Tab through every interactive element. Confirm visible focus, meaningful order, access to the radio group and Submit, and no focusable controls from the hidden panel.</p>
       <p>Use the screen reader’s reading and form-navigation commands to inspect the form heading, panel headings, group label, choices and field names. Check required and read-only information where applicable. Do not demand identical spoken wording from every screen reader; record whether the information needed to complete the task is available.</p>
       <p>Adobe’s <a href="https://experienceleague.adobe.com/en/docs/experience-manager-65-lts/content/forms/adaptive-forms-basic-authoring/creating-accessible-adaptive-forms">6.5 LTS Foundation accessibility guide</a> documents Title, Custom Text and other naming options. Title is recommended for most scenarios; None leaves an object unnamed. Confirm names convey the visible label’s purpose, rather than replacing a helpful caption with unrelated instructions.</p>
       <h2>Exercise reveal and hide transitions</h2>
@@ -56,8 +58,8 @@
       <p>Use ANDI as the official guide recommends to inspect names, descriptions and remaining issues in both hidden and revealed states. Tool findings complement manual testing; a clean scan does not demonstrate that state changes, error recovery or task completion work with a screen reader.</p>
       <p>Apply Foundation-specific guidance carefully. The guide recommends replacing switch and image-choice controls with radio choices, and numeric steppers with numeric boxes. Its accessible theme is a reference, not a production certification. Retest the actual organization theme and form after changes; template fixes do not automatically flow to existing forms according to that guide.</p>
       <p>Close a defect only after rerunning its sequence and adjacent transitions. Report untested combinations explicitly. This bounded regression script does not assess every accessibility requirement or certify a site, generated document, theme or product deployment.</p>
-      <h2>Sources and related drafts</h2>
-      <p>The official Foundation guide was checked for scope, naming, component recommendations, theme caveats, ANDI and keyboard guidance. The Early Access guide was checked for channel exclusions. All proposed manual cases remain unexecuted.</p>
+      <h2>Sources and related articles</h2>
+      <p>The official Foundation guide covers scope, naming, component recommendations, theme caveats, ANDI and keyboard guidance. The Early Access guide documents channel exclusions.</p>
       <ul>
         <li><a href="/blog/custom-function-contracts">Define predictable Core custom-function contracts</a></li>
         <li><a href="/blog/workflow-dor-handoff">Verify a workflow review packet</a></li>

@@ -1,6 +1,4 @@
 :is(.forms-article, .forms-author) {
-  --body-font-size-m: 18px;
-
   overflow-wrap: anywhere;
 }
 
@@ -8,6 +6,7 @@
   max-width: 860px;
   margin: 0 auto;
   padding: 40px 28px 80px;
+  font-size: 18px;
 }
 
 :is(.forms-article, .forms-author) main > .section {
@@ -50,27 +49,6 @@
 :is(.forms-article, .forms-author) main > .section:first-child {
   padding-bottom: 24px;
   border-bottom: 1px solid #dadada;
-}
-
-:is(.forms-article, .forms-author) main > .section:first-child p {
-  color: #505050;
-  font-size: 16px;
-}
-
-.forms-article main > .section:first-child p:last-child,
-.forms-author main > .section:first-child p:last-child {
-  padding: 16px 20px;
-  border-radius: 8px;
-  background: #fff4d6;
-  color: #574414;
-}
-
-.forms-author main > .section:first-child img {
-  display: block;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  object-fit: cover;
 }
 
 .forms-article main li {
@@ -123,6 +101,313 @@
   background: #f8f8f8;
 }
 
+.forms-article main {
+  box-sizing: border-box;
+  max-width: 1010px;
+  padding: 48px 28px 56px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.forms-article main > .section:first-child {
+  padding-bottom: 0;
+  border: 0;
+}
+
+.forms-article main > .section:not(:first-child) {
+  max-width: 710px;
+  margin: 24px auto 0;
+}
+
+.forms-article main h1 {
+  margin: 24px 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 32px;
+  letter-spacing: normal;
+  text-wrap: initial;
+}
+
+.forms-article main h2 {
+  margin: 40px 0 30px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.forms-article main p {
+  margin: 0 0 24px;
+}
+
+.forms-article main .article-breadcrumbs {
+  margin: 0;
+  font-size: 14px;
+}
+
+.forms-article .article-overview {
+  display: grid;
+  grid-template-columns: 102px minmax(0, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.forms-article main .article-metadata p {
+  margin: 0 0 12px;
+  color: inherit;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.forms-article main .article-description {
+  margin: 0;
+  color: inherit;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.forms-article .article-author-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.forms-article .article-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.forms-article .article-author img {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.forms-article main .article-author p {
+  margin: 0;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.forms-article main .article-author a {
+  color: inherit;
+}
+
+.forms-article main .article-author .article-author-designation {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.forms-article .article-share {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.forms-article .article-share-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 6px 14px;
+  border: 1px solid #d5d5d5;
+  border-radius: 20px;
+  background: #fff;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.forms-article .article-share-button::before {
+  width: 18px;
+  height: 18px;
+  background: url('/icons/share.svg') center / contain no-repeat;
+  content: '';
+}
+
+.forms-article .article-share-button:hover {
+  background: #f4f4f4;
+  border-color: #999;
+}
+
+.forms-article .article-share-status:not(:empty) {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 240px;
+  padding: 12px;
+  border: 1px solid #dadada;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.forms-article main .article-cover {
+  margin: 0;
+  line-height: 0;
+}
+
+.forms-article .article-cover picture {
+  display: block;
+}
+
+.forms-article :is(.article-cover img, img.article-cover) {
+  display: block;
+  width: 100%;
+  height: 251px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.forms-article :is(.article-cover-diagram img, img.article-cover-diagram) {
+  background: #f4f6f8;
+  object-fit: contain;
+}
+
+.forms-article main .article-tags {
+  margin-top: 40px;
+  color: #505050;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.forms-article .article-related {
+  width: calc(50vw + 50%);
+  margin-top: 80px;
+}
+
+.forms-article main .article-related h2 {
+  margin: 0 0 48px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 32px;
+}
+
+.forms-article .article-related-list {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 4px 4px 8px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-color: #959595 #f4f4f4;
+  scrollbar-width: thin;
+}
+
+.forms-article main .article-related-list > li {
+  flex: 0 0 320px;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px #0000001a;
+}
+
+.forms-article .article-related-list img {
+  display: block;
+  width: 100%;
+  height: 206px;
+  object-fit: cover;
+}
+
+.forms-article .article-related-body {
+  padding: 24px 20px;
+}
+
+.forms-article main .article-related h3 {
+  display: -webkit-box;
+  margin: 0 0 6px;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 20px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.forms-article main .article-related a {
+  color: inherit;
+}
+
+.forms-article main .article-related p {
+  display: -webkit-box;
+  margin: 0 0 6px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 19px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.forms-article main .article-related .article-related-meta {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.forms-article .article-related-controls {
+  display: flex;
+  justify-content: center;
+  max-width: 954px;
+  margin-top: 32px;
+}
+
+.forms-article .article-related-controls button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.forms-article .article-related-controls button::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #909090;
+  content: '';
+}
+
+.forms-article .article-related-controls button:is(:hover, [aria-current='true'])::before {
+  background: #000;
+}
+
+.forms-author main > .section:first-child p {
+  color: #505050;
+  font-size: 16px;
+}
+
+.forms-author main h1 {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 32px;
+  letter-spacing: normal;
+  text-wrap: initial;
+}
+
+.forms-author main > .section:first-child img {
+  display: block;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 @media (width < 600px) {
   :is(.forms-article, .forms-author) main {
     padding: 24px 20px 56px;
@@ -131,5 +416,66 @@
   .forms-article main :is(th, td) {
     padding: 8px;
     font-size: 13px;
+  }
+
+  .forms-article main {
+    font-size: 18px;
+  }
+
+  :is(.forms-article, .forms-author) main h1 {
+    font-size: 26px;
+  }
+
+  .forms-article .article-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .forms-article .article-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  .forms-article main .article-metadata p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .forms-article main .article-description {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .forms-article .article-author {
+    gap: 10px;
+  }
+
+  .forms-article .article-share-button {
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+
+  .forms-article :is(.article-cover img, img.article-cover) {
+    height: auto;
+    aspect-ratio: 640 / 412;
+  }
+
+  .forms-article .article-related {
+    width: 100%;
+    margin-top: 56px;
+  }
+
+  .forms-article main .article-related h2 {
+    margin-bottom: 24px;
+  }
+
+  .forms-article main .article-related-list > li {
+    flex-basis: min(320px, 85%);
+  }
+
+  .forms-article .article-related-controls button {
+    width: 44px;
+    height: 44px;
   }
 }

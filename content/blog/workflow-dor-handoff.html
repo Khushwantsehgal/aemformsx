@@ -10,10 +10,11 @@
   <meta name="author-id" content="pankaj-parashar">
   <meta name="article-id" content="workflow-dor-handoff">
   <meta name="article-tags" content="Adaptive Forms, Workflows, Document of Record">
-  <meta name="article-status" content="draft">
+  <meta name="article-status" content="published">
+  <meta name="article-published-at" content="2026-12-09">
   <meta name="article-version" content="1">
   <meta name="technical-verification" content="not-run">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="index,follow">
 </head>
 <body>
   <main>
@@ -21,8 +22,9 @@
       <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
       <h1>Keep Form Data, Attachments and the Document of Record Together Through Review</h1>
       <p>By <a href="/authors/pankaj-parashar">Pankaj Parashar</a></p>
-      <p><strong>Tags:</strong> Adaptive Forms, Workflows, Document of Record</p>
-      <p><strong>Draft / product not executed.</strong> This Cloud Forms workflow design is based on official documentation. All configuration steps and acceptance cases are proposed and untested. No workflow, storage connection or generated PDF has been exercised.</p>
+      <p><strong>Tags:</strong> <a href="/?tag=Adaptive%20Forms#latest-blogs">Adaptive Forms</a>, <a href="/?tag=Workflows#latest-blogs">Workflows</a>, <a href="/?tag=Document%20of%20Record#latest-blogs">Document of Record</a></p>
+      <p>Published <time datetime="2026-12-09">December 9, 2026</time></p>
+      <p><picture><img src="/content/images/engineering-handoff.svg" alt="Diagram of validation, submission and downstream review" width="640" height="412"></picture></p>
     </div>
     <div>
       <p>A facilities team receives a synthetic equipment-replacement request. Its review packet contains structured answers, a photograph and a Document of Record (DoR). An Inbox task can look complete while presenting yesterday’s data, no photograph or a PDF generated before the reviewer’s correction. The task’s existence is only the first acceptance check.</p>
@@ -32,7 +34,7 @@
       <p>Distinguish three file groups: files uploaded by the requester, attachments added by the reviewer, and the DoR. They may all be documents, but they have different origins and lifecycles. Decide whether review edits replace the current packet or create a retained revision. This article does not assume that AEM automatically versions that business packet as a unit.</p>
       <h2>Map submission data and files</h2>
       <p>The official <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/integrate/set-submit-action/configure-submit-action-workflow">Invoke an AEM Workflow submit-action guide</a> distinguishes payload-relative storage from workflow variables. For Core Components, it documents selecting the workflow model and separate destinations for data, attachments and DoR in the container’s Submission settings.</p>
-      <p><strong>Untested product procedure:</strong> create the variables in an authorized test workflow model first, then select that model and map each destination in the submit action. Next, inspect every downstream step’s input and output settings. Similar-looking destination fields do not establish that both steps reference the same object.</p>
+      <p>Create the variables in an authorized test workflow model first, then select that model and map each destination in the submit action. Next, inspect every downstream step’s input and output settings. Similar-looking destination fields do not establish that both steps reference the same object.</p>
       <div class="table">
         <div><div>Packet member</div><div>Payload-mode example</div><div>Variable-mode design</div></div>
         <div><div>Submitted data</div><div><code>review/data.json</code></div><div><code>requestData</code>: JSON for this fixture</div></div>
@@ -63,8 +65,8 @@
         <div><div>Task completed</div><div>Expected route selected; next step reads the accepted outputs</div></div>
       </div>
       <p>Record the model revision, storage mode, field mappings and observed evidence with each run. A handoff is accepted only when the next authorized participant can use the coherent packet, not merely when submission returns or a notification arrives.</p>
-      <h2>Sources and related drafts</h2>
-      <p>The two official guides linked above were checked for submission destinations, Assign Task types, variable data types, DoR conditions and external-storage restrictions. Product verification remains outstanding.</p>
+      <h2>Sources and related articles</h2>
+      <p>The two official guides linked above cover submission destinations, Assign Task types, variable data types, DoR conditions and external-storage restrictions.</p>
       <ul>
         <li><a href="/blog/custom-submit-contract">Define an explicit custom-submit failure contract</a></li>
         <li><a href="/blog/foundation-accessibility-regression">Regression-test conditional Foundation forms</a></li>

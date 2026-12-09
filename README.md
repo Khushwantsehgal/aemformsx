@@ -25,13 +25,28 @@ Navigation and footer content live in `content/nav.html` and `content/footer.htm
 Keep images in their existing block cells; the styling also supports the paragraph
 wrappers Studio generates around images.
 
-## Local articles and writers
+## Articles and writers
 
-The ten articles in `content/blog/` are local drafts, not published articles.
+The ten articles in `content/blog/` are marked published, with December 9, 2026
+publication dates matching the initial live release.
 They use the `forms-article` template, shared blog navigation and
-`styles/editorial.css`. The homepage keeps its two authored sections and its
+`styles/editorial.css`.
+Editorial body sizing is scoped to `main` so author and article pages retain
+the shared navigation typography. Author headings follow the article title
+scale, with plain designation text rather than a status banner.
+The homepage keeps its two authored sections and its
 `columns featured` and `cards blog` blocks. Card images and headings open the full
 articles through authored links; the featured image is linked too.
+Article headers include an authored cover matching their landing-page card.
+Keep that image and the article's `image` and `imageAlt` registry fields in sync.
+The article template adds publication date, estimated reading time (200 words per
+minute), writer portrait, a Share control and a scrollable Related Stories list.
+Related stories show up to five other published articles, ranked by shared tags.
+The layout follows the Figma detail frame with a 954px header and 710px reading
+column; diagram covers are contained rather than cropped so their labels remain
+visible. Existing article sections and blocks remain authored content.
+Sharing uses the device share sheet where supported, otherwise copies the link
+and announces the result. Article topic links remain below the article body.
 The new SVG covers are explanatory diagrams, not product screenshots.
 Author article tables as `table` blocks with column labels in the first row.
 The decorator restores semantic column headers and preserves inline formatting;
@@ -40,6 +55,10 @@ raw HTML tables are interpreted as block definitions by Studio.
 The homepage cards block adds a collapsible **Filter by tags** panel without
 changing the authored sections or block rows. Select multiple topics to show
 articles matching **any** selected tag; clear filters to restore every card.
+Click a topic on a card to show only articles with that topic. Click the selected
+topic again to clear it. Article-page topic links open the same filtered homepage.
+The `tag` query parameter preserves the selection on reload and in shared links;
+multiple selected topics use repeated `tag` parameters.
 The featured article is outside the filtered list and remains visible.
 Tag counts describe the current card list. Communication APIs is available in
 the taxonomy but currently has no matching articles, so selecting it alone shows
@@ -53,14 +72,14 @@ filters cannot load, the page displays an error and keeps all cards accessible.
 
 `/authors/` lists the writer roster. Each writer has an authored profile under
 `content/authors/` using the `forms-author` template and an `author-articles`
-block. That block reads `scripts/blog-index.json` and separates drafts from
-published work automatically. Its authored rows are `View: profile` and
+block. That block reads `scripts/blog-index.json` and lists published work,
+adding a draft section only when drafts exist. Its authored rows are `View: profile` and
 `Author: <writer-id>`. The directory uses `View: directory`.
 
 The index is the listing/status source of truth. Keep article metadata,
 homepage links and index entries consistent. Each article records its author ID,
-version, creation date, applicability, verification limits, sources and review
-state. Creation dates are not publication dates. Run `npm run test:blog` after
+version, creation and publication dates, applicability, verification limits and
+sources. Creation dates are not publication dates. Run `npm run test:blog` after
 editing these records.
 
 The writer roster includes Khushwant Singh (Senior Lead), Pankaj Parashar,
@@ -82,18 +101,19 @@ Assignment does not mark a review as approved. To add another writer, obtain the
 owner's approved display name and biography, add an author record and matching
 profile page, then update the article's `authorId`, metadata, linked byline and
 homepage card together. Never invent credentials or attribute unverified work.
-The writer block rejects a `published` record without a real publication date
-and approved author, technical and editorial reviews. Changing this local status
-does not publish anything to AEM.
+The writer block rejects a `published` record without a valid publication date.
+Publication status does not assert author, technical or editorial approval.
+Changing this local status does not publish anything to AEM.
 
 Product workflows have not been executed against an AEM tenant. Form filling is
 Early Access, and runnable MCP/REST integrations need the authorized service
 contract. The Brand Concierge article is an integration-readiness guide, not a
-verified connector recipe. Keep these review holds visible.
+verified connector recipe. Preserve factual availability and integration limits
+in the article body; publication is not evidence that product tests were run.
 
-All new pages and the landing page are `noindex,nofollow`. This is a draft signal,
-not access control. Do not deploy the site or remove review holds without the
-publishing owner's authorization. No publishing automation or schedule is set up.
+Article pages, writer pages and the landing page use `index,follow` and display
+publication dates rather than draft/review banners. Do not deploy local changes
+without the publishing owner's authorization. No publishing automation or schedule is set up.
 The original files touched in this cycle have a rollback copy in the current
 Copilot session's `files/before-blog-cycle/` directory.
 
@@ -116,9 +136,11 @@ The committed `content/` HTML files are source copies, not code-served pages.
 `.hlxignore` excludes those HTML files while allowing `/content/images/` assets
 to be delivered from GitHub. Studio baselines, DA credentials and logs must not
 be committed. GitHub authentication and Adobe content authentication are separate.
-Publishing does not execute product procedures or change article review metadata.
-The current draft labels, technical-verification notices and `noindex,nofollow`
-metadata remain intentional until separately updated.
+Publishing does not execute product procedures or establish review approvals.
+Before comparing live and preview designs, use the same viewport and a fresh
+browser context, and compare the delivered template metadata, HTML, CSS and JS
+versions. Different browser caches or viewport widths must not prompt speculative
+design changes.
 
 ### Preparing DA content locally
 

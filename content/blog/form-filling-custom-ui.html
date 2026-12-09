@@ -9,10 +9,11 @@
   <meta name="author-id" content="neeraj-garg">
   <meta name="article-id" content="form-filling-custom-ui">
   <meta name="article-tags" content="Adaptive Forms, Form Filling, Accessibility">
-  <meta name="article-status" content="draft">
+  <meta name="article-status" content="published">
+  <meta name="article-published-at" content="2026-12-09">
   <meta name="article-version" content="1">
   <meta name="technical-verification" content="not-run">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="index,follow">
 </head>
 <body>
 <main>
@@ -20,8 +21,9 @@
     <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
     <h1>Build a Conversational Form UI Around the Form-Filling Service Lifecycle</h1>
     <p>By <a href="/authors/neeraj-garg">Neeraj Garg</a></p>
-    <p><strong>Tags:</strong> Adaptive Forms, Form Filling, Accessibility</p>
-    <p><strong>Draft · Early Access · Technical verification not run.</strong> UI and adapter design only. A runnable REST integration is blocked until the authorized API contract is available. No product execution or accessibility conformance is claimed.</p>
+    <p><strong>Tags:</strong> <a href="/?tag=Adaptive%20Forms#latest-blogs">Adaptive Forms</a>, <a href="/?tag=Form%20Filling#latest-blogs">Form Filling</a>, <a href="/?tag=Accessibility#latest-blogs">Accessibility</a></p>
+    <p>Published <time datetime="2026-12-09">December 9, 2026</time></p>
+    <p><picture><img src="/content/images/form-filling-lifecycle.svg" alt="Diagram of start, collect, confirm and submit conversation stages" width="640" height="412"></picture></p>
   </div>
   <div>
     <p>A chat bubble saying "Thanks!" is ambiguous when a lead enquiry is still submitting. Customers need to know whether their answer was accepted, their summary needs review, or their submission is pending. Design those distinctions before wiring a message composer to a backend.</p>
@@ -57,11 +59,11 @@ Session expired → Restart decision</code></pre>
     <p>Provide cancellation before submission starts. Once initiated, submission cannot be canceled. Sessions expire after 24 hours without activity. An expired session should explain the restart requirement without claiming the server retained the answers. Avoid persisting contact details in browser storage by default merely to disguise expiry.</p>
 
     <h2>Finish the contract and verification checklist</h2>
-    <p>Obtain authorized endpoint and credential details, request and response schemas, conversation ownership rules, validation and edit behavior, confirmation semantics, errors and submission-status definitions. Decide how the application protects credentials. This draft intentionally supplies no guessed authentication scheme or schematic HTTP payload.</p>
+    <p>Obtain authorized endpoint and credential details, request and response schemas, conversation ownership rules, validation and edit behavior, confirmation semantics, errors and submission-status definitions. Decide how the application protects credentials. Use the authorized contract rather than a guessed authentication scheme or schematic HTTP payload.</p>
     <p>For natural-language answers, service masking applies before AI field extraction. Discovery text is not masked, and the protection does not cover an external assistant's own processing. Review transcript retention, logs and downstream storage separately. If masking is unavailable, the documented service behavior is to reject the natural-language turn.</p>
     <p>After implementing the real adapter, test keyboard access and announcements alongside correction, confirmation, cancellation, expiry, service rejection and delayed submission. Use a controlled destination and compare its evidence with the final UI message before approving any success wording.</p>
 
-    <h2>Sources and related drafts</h2>
+    <h2>Sources and related articles</h2>
     <p>Checked December 9, 2026: <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/agentic-form-filling">Intent-based Form Filling for Adaptive Forms</a>, updated December 4, 2026. Accessibility and recovery recommendations here are application design proposals requiring testing.</p>
     <p>Related: <a href="/blog/form-filling-mcp">Complete an Adaptive Form from an MCP-Capable AI Assistant</a> and <a href="/blog/form-filling-brand-concierge">From Brand Concierge to Form Completion: Integration Boundaries to Verify</a>.</p>
   </div>

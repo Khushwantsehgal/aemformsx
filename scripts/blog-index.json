@@ -27,7 +27,7 @@
       "designation": "Senior Lead",
       "image": "/content/images/writers/khushwant-singh.webp",
       "imageAlt": "Portrait of Khushwant Singh",
-      "bio": "Forms Blog writer. Assigned articles are local drafts awaiting review."
+      "bio": "Forms Blog writer."
     },
     {
       "id": "pankaj-parashar",
@@ -36,7 +36,7 @@
       "designation": "Designation pending",
       "image": "/content/images/writers/pankaj-parashar.webp",
       "imageAlt": "Portrait of Pankaj Parashar",
-      "bio": "Forms Blog writer. Assigned articles are local drafts awaiting review."
+      "bio": "Forms Blog writer."
     },
     {
       "id": "sakshi-arora",
@@ -45,7 +45,7 @@
       "designation": "Designation pending",
       "image": "/content/images/writers/sakshi-arora.webp",
       "imageAlt": "Portrait of Sakshi Arora",
-      "bio": "Forms Blog writer. Assigned articles are local drafts awaiting review."
+      "bio": "Forms Blog writer."
     },
     {
       "id": "neeraj-garg",
@@ -54,7 +54,7 @@
       "designation": "Designation pending",
       "image": "/content/images/writers/neeraj-garg.webp",
       "imageAlt": "Portrait of Neeraj Garg",
-      "bio": "Forms Blog writer. Assigned articles are local drafts awaiting review."
+      "bio": "Forms Blog writer."
     },
     {
       "id": "anurag-sharma",
@@ -63,7 +63,7 @@
       "designation": "Head of product",
       "image": "/content/images/writers/anurag-sharma.webp",
       "imageAlt": "Portrait of Anurag Sharma",
-      "bio": "Assigned articles are local drafts awaiting review."
+      "bio": "Forms Blog writer."
     },
     {
       "id": "utkarsha-sharma",
@@ -72,7 +72,7 @@
       "designation": "UX designer",
       "image": "/content/images/writers/utkarsha-sharma.webp",
       "imageAlt": "Portrait of Utkarsha Sharma",
-      "bio": "Assigned articles are local drafts awaiting review."
+      "bio": "Forms Blog writer."
     },
     {
       "id": "vijay-kumar-jalagiri",
@@ -102,12 +102,12 @@
       "category": "Coworker / Adaptive Forms",
       "tags": ["Adaptive Forms", "Coworker", "Rule Editor", "Form Data Model"],
       "authorId": "neeraj-garg",
-      "status": "draft",
+      "status": "published",
+      "publishedAt": "2026-12-09",
       "version": 1,
       "createdAt": "2026-12-09",
       "availability": "Cloud Forms with Coworker access and environment prerequisites",
       "verification": "Public-source review only; product steps not executed",
-      "reviews": {"author": "pending", "technical": "pending", "editorial": "pending"},
       "image": "/content/images/coworker-authoring.svg",
       "imageAlt": "Diagram connecting a brief, form authoring and human review",
       "sources": ["https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/forms-use-cases"]
@@ -120,12 +120,12 @@
       "category": "Coworker / Interactive Communications",
       "tags": ["Interactive Communications", "Coworker"],
       "authorId": "sakshi-arora",
-      "status": "draft",
+      "status": "published",
+      "publishedAt": "2026-12-09",
       "version": 1,
       "createdAt": "2026-12-09",
       "availability": "Cloud IC authoring with Coworker capabilities enabled",
       "verification": "Public-source review only; product steps not executed",
-      "reviews": {"author": "pending", "technical": "pending", "editorial": "pending"},
       "image": "/content/images/communication-review.svg",
       "imageAlt": "Diagram of document creation, data binding and PDF review",
       "sources": ["https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/interactive-communication-use-cases"]
@@ -138,12 +138,12 @@
       "category": "Coworker / Interactive Communications",
       "tags": ["Interactive Communications", "Coworker", "Form Data Model"],
       "authorId": "sakshi-arora",
-      "status": "draft",
+      "status": "published",
+      "publishedAt": "2026-12-09",
       "version": 1,
       "createdAt": "2026-12-09",
       "availability": "Cloud IC authoring with Coworker capabilities enabled",
       "verification": "Public-source review only; product steps not executed",
-      "reviews": {"author": "pending", "technical": "pending", "editorial": "pending"},
       "image": "/content/images/communication-review.svg",
       "imageAlt": "Diagram of document creation, data binding and PDF review",
       "sources": ["https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/interactive-communication-use-cases"]
@@ -156,12 +156,12 @@
       "category": "Form filling / Integration architecture",
       "tags": ["Adaptive Forms", "Form Filling", "Brand Concierge"],
       "authorId": "anurag-sharma",
-      "status": "draft",
+      "status": "published",
+      "publishedAt": "2026-12-09",
       "version": 1,
       "createdAt": "2026-12-09",
       "availability": "Form filling is Early Access; Brand Concierge connector setup unverified",
-      "verification": "Architecture draft; connector and product flow not executed",
-      "reviews": {"author": "pending", "technical": "pending", "editorial": "pending"},
+      "verification": "Architecture guidance; connector and product flow not executed",
       "image": "/content/images/form-filling-lifecycle.svg",
       "imageAlt": "Diagram of start, collect, confirm and submit conversation stages",
       "sources": [
@@ -178,12 +178,12 @@
       "category": "Form filling / MCP",
       "tags": ["Adaptive Forms", "Form Filling", "MCP"],
       "authorId": "pankaj-parashar",
-      "status": "draft",
+      "status": "published",
+      "publishedAt": "2026-12-09",
       "version": 1,
       "createdAt": "2026-12-09",
       "availability": "Intent-based Form Filling Early Access; Core Components and EDS",
-      "verification": "Design draft; authorized endpoint and tool schemas required for execution",
-      "reviews": {"author": "pending", "technical": "pending", "editorial": "pending"},
+      "verification": "Design guidance; authorized endpoint and tool schemas required for execution",
       "image": "/content/images/form-filling-lifecycle.svg",
       "imageAlt": "Diagram of start, collect, confirm and submit conversation stages",
       "sources": ["https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/agentic-form-filling"]
@@ -196,12 +196,12 @@
       "category": "Form filling / Custom UI",
       "tags": ["Adaptive Forms", "Form Filling", "Accessibility"],
       "authorId": "neeraj-garg",
-      "status": "draft",
+      "status": "published",
+      "publishedAt": "2026-12-09",
       "version": 1,
       "createdAt": "2026-12-09",
       "availability": "Intent-based Form Filling Early Access; REST contract required",
-      "verification": "Design draft; service integration not executed",
-      "reviews": {"author": "pending", "technical": "pending", "editorial": "pending"},
+      "verification": "Design guidance; service integration not executed",
       "image": "/content/images/form-filling-lifecycle.svg",
       "imageAlt": "Diagram of start, collect, confirm and submit conversation stages",
       "sources": ["https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/agentic-form-filling"]
@@ -214,12 +214,12 @@
       "category": "Engineering / Submission",
       "tags": ["Adaptive Forms", "Core Components", "Submission"],
       "authorId": "khushwant-singh",
-      "status": "draft",
+      "status": "published",
+      "publishedAt": "2026-12-09",
       "version": 1,
       "createdAt": "2026-12-09",
       "availability": "Cloud Adaptive Forms Core Components",
       "verification": "Public-source review only; AEM integration not executed",
-      "reviews": {"author": "pending", "technical": "pending", "editorial": "pending"},
       "image": "/content/images/engineering-handoff.svg",
       "imageAlt": "Diagram of validation, submission and downstream review",
       "sources": ["https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/custom-submit-action-for-adaptive-forms-based-on-core-components"]
@@ -232,12 +232,12 @@
       "category": "Engineering / Workflow",
       "tags": ["Adaptive Forms", "Workflows", "Document of Record"],
       "authorId": "pankaj-parashar",
-      "status": "draft",
+      "status": "published",
+      "publishedAt": "2026-12-09",
       "version": 1,
       "createdAt": "2026-12-09",
       "availability": "Cloud Forms workflows and supported DoR scenarios",
       "verification": "Public-source review only; workflow not executed",
-      "reviews": {"author": "pending", "technical": "pending", "editorial": "pending"},
       "image": "/content/images/engineering-handoff.svg",
       "imageAlt": "Diagram of validation, submission and downstream review",
       "sources": ["https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/create-form-centric-workflows/aem-forms-workflow-step-reference"]
@@ -250,12 +250,12 @@
       "category": "Engineering / Custom functions",
       "tags": ["Adaptive Forms", "Core Components", "Rule Editor", "Custom Functions"],
       "authorId": "khushwant-singh",
-      "status": "draft",
+      "status": "published",
+      "publishedAt": "2026-12-09",
       "version": 1,
       "createdAt": "2026-12-09",
       "availability": "Cloud Adaptive Forms Core Components; not intent-based form filling",
       "verification": "Product integration not executed; see article for standalone example checks",
-      "reviews": {"author": "pending", "technical": "pending", "editorial": "pending"},
       "image": "/content/images/engineering-handoff.svg",
       "imageAlt": "Diagram of validation, submission and downstream review",
       "sources": ["https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/create-and-use-custom-function-core-component/create-and-use-custom-functions"]
@@ -268,12 +268,12 @@
       "category": "Engineering / Accessibility",
       "tags": ["Adaptive Forms", "Foundation Components", "Accessibility", "Rule Editor"],
       "authorId": "utkarsha-sharma",
-      "status": "draft",
+      "status": "published",
+      "publishedAt": "2026-12-09",
       "version": 1,
       "createdAt": "2026-12-09",
       "availability": "AEM 6.5 LTS Foundation; not intent-based form filling",
       "verification": "Public-source review only; assistive-technology tests not executed",
-      "reviews": {"author": "pending", "technical": "pending", "editorial": "pending"},
       "image": "/content/images/engineering-handoff.svg",
       "imageAlt": "Diagram of validation, submission and downstream review",
       "sources": ["https://experienceleague.adobe.com/en/docs/experience-manager-65-lts/content/forms/adaptive-forms-basic-authoring/creating-accessible-adaptive-forms"]

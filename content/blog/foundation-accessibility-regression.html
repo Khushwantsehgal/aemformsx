@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Conditional Foundation Forms for Accessibility</title>
+  <meta name="template" content="forms-article">
+  <meta name="description" content="Plan a 6.5 LTS Foundation regression script for conditional panels, focus, screen-reader names and errors, without claiming accessibility certification.">
+  <meta name="author" content="Utkarsha Sharma">
+  <meta name="author-id" content="utkarsha-sharma">
+  <meta name="article-id" content="foundation-accessibility-regression">
+  <meta name="article-tags" content="Adaptive Forms, Foundation Components, Accessibility, Rule Editor">
+  <meta name="article-status" content="draft">
+  <meta name="article-version" content="1">
+  <meta name="technical-verification" content="not-run">
+  <meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+  <main>
+    <div>
+      <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
+      <h1>Regression-Test Conditional Foundation Forms with a Keyboard and Screen Reader</h1>
+      <p>By <a href="/authors/utkarsha-sharma">Utkarsha Sharma</a></p>
+      <p><strong>Tags:</strong> Adaptive Forms, Foundation Components, Accessibility, Rule Editor</p>
+      <p><strong>Draft / product not executed.</strong> This proposed manual script has not been run on AEM 6.5 LTS or with assistive technology. It supplies test expectations, not observed results, accessibility certification or a conformance claim.</p>
+    </div>
+    <div>
+      <p>A synthetic service-change form asks whether someone else will collect equipment. Selecting “Another person” reveals a representative’s name and collection date. The initial page may have clear labels and a sensible keyboard path, yet the revealed panel can introduce an unnamed field, a focus jump or an error that remains after the panel disappears.</p>
+      <p>This script targets maintained Adaptive Forms based on <strong>Foundation Components in AEM 6.5 LTS</strong>. It is not a Core Components or EDS implementation guide. Adobe recommends Core Components for new Adaptive Forms; maintenance testing still matters for existing Foundation journeys.</p>
+      <p><strong>Channel boundary:</strong> Foundation forms are unsupported in Early Access Intent-based Form Filling, and custom functions do not run there. This browser and assistive-technology test cannot establish conversational-channel compatibility. Adobe’s <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/agentic-form-filling">Early Access limitations</a> describe that separate boundary.</p>
+      <h2>Choose a conditional-form fixture</h2>
+      <p>Use a nonproduction copy with synthetic data and a harmless submission destination. Include a contact field, the collector radio group, a conditional representative panel, a required name, a date picker, a review panel and Submit. Define the intended default state and whether switching back to self-collection clears or retains representative data.</p>
+      <p>That retention decision is a business requirement to test, not an assumption about hidden fields. Document what should be submitted when the representative panel is hidden. Also specify whether the newly revealed name becomes required and when that requirement stops applying.</p>
+      <p>Record the exact AEM build, theme revision, form revision, browser, operating system, screen reader and versions. Run a keyboard-only pass first, then an assistive-technology pass on the same fixture. Screen-reader interaction modes can consume keys differently; preserve the mode and actual command used with every observation.</p>
+      <h2>Check the initial keyboard path</h2>
+      <p><strong>Untested test procedure:</strong> open the rendered form rather than testing authoring controls. Start from a known position at the top. Use Tab and Shift+Tab through every interactive element. Confirm visible focus, meaningful order, access to the radio group and Submit, and no focusable controls from the hidden panel.</p>
+      <p>Use the screen reader’s reading and form-navigation commands to inspect the form heading, panel headings, group label, choices and field names. Check required and read-only information where applicable. Do not demand identical spoken wording from every screen reader; record whether the information needed to complete the task is available.</p>
+      <p>Adobe’s <a href="https://experienceleague.adobe.com/en/docs/experience-manager-65-lts/content/forms/adaptive-forms-basic-authoring/creating-accessible-adaptive-forms">6.5 LTS Foundation accessibility guide</a> documents Title, Custom Text and other naming options. Title is recommended for most scenarios; None leaves an object unnamed. Confirm names convey the visible label’s purpose, rather than replacing a helpful caption with unrelated instructions.</p>
+      <h2>Exercise reveal and hide transitions</h2>
+      <p>Agree on a focus policy before execution. For this fixture, revealing the panel should preserve focus on the choice so the user can continue deliberately. This is a proposed design expectation, not a promise of default Foundation behavior. Test in both forward and reverse navigation.</p>
+      <div class="table">
+        <div><div>Transition</div><div>Keyboard action</div><div>Evidence to collect</div></div>
+        <div><div>Self to representative</div><div>Change the radio selection using its supported keyboard interaction</div><div>Focus remains understandable; revealed heading and fields are reachable in order</div></div>
+        <div><div>Representative to self</div><div>Return to the choice and change it</div><div>Hidden controls disappear from tab and reading paths; hidden requiredness does not block completion</div></div>
+        <div><div>Reveal again</div><div>Select representative a second time</div><div>Values follow the retention policy; no duplicated controls or stale errors</div></div>
+        <div><div>Review and return</div><div>Move to review, then back</div><div>Collector state, data and focus remain coherent</div></div>
+      </div>
+      <p>When a rule can hide the element that currently owns focus, add a separate case that triggers that rule. Record the resulting active element and whether the user can understand where to continue. A jump to the page beginning or a detached control requires investigation, not a checkbox labeled “keyboard tested.”</p>
+      <h2>Inspect errors and announcements</h2>
+      <p>Reveal the representative panel, leave the name blank and enter an invalid date. Activate Submit using the keyboard. Check that the user can find the errors, identify the affected controls, understand the expected date format and correct both fields without a mouse. If an error summary or status announcement exists, verify its actual behavior; do not assume one is generated.</p>
+      <p>Correct one error and submit again. Confirm the remaining error is still discoverable and corrected text is not contradicted by a stale message. Then switch to self-collection with errors present. Hidden-field errors must not strand the user or silently obstruct the agreed valid path.</p>
+      <h3>Exercise the date picker independently</h3>
+      <p>The Foundation guide documents enabling date-picker keyboard shortcuts through a configured display pattern. Test that prerequisite first. It lists Space or Enter on the calendar icon, Escape to close, and arrow-key navigation. Check opening, navigating, selecting and returning to the field, including reverse traversal. Record conflicts with browser or assistive-technology commands rather than reporting undocumented fallback keys as product behavior.</p>
+      <h2>Record defects and retest</h2>
+      <p>For each defect, capture initial state, minimal key sequence, expected behavior, observed focus, relevant spoken output and affected versions. Use synthetic values in transcripts. Separate a missing accessible name from a visual focus defect or an incorrect conditional rule so the responsible owner can reproduce the problem.</p>
+      <p>Use ANDI as the official guide recommends to inspect names, descriptions and remaining issues in both hidden and revealed states. Tool findings complement manual testing; a clean scan does not demonstrate that state changes, error recovery or task completion work with a screen reader.</p>
+      <p>Apply Foundation-specific guidance carefully. The guide recommends replacing switch and image-choice controls with radio choices, and numeric steppers with numeric boxes. Its accessible theme is a reference, not a production certification. Retest the actual organization theme and form after changes; template fixes do not automatically flow to existing forms according to that guide.</p>
+      <p>Close a defect only after rerunning its sequence and adjacent transitions. Report untested combinations explicitly. This bounded regression script does not assess every accessibility requirement or certify a site, generated document, theme or product deployment.</p>
+      <h2>Sources and related drafts</h2>
+      <p>The official Foundation guide was checked for scope, naming, component recommendations, theme caveats, ANDI and keyboard guidance. The Early Access guide was checked for channel exclusions. All proposed manual cases remain unexecuted.</p>
+      <ul>
+        <li><a href="/blog/custom-function-contracts">Define predictable Core custom-function contracts</a></li>
+        <li><a href="/blog/workflow-dor-handoff">Verify a workflow review packet</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

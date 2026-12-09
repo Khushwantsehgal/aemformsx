@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make Custom Functions Predictable for Rule Authors</title>
+  <meta name="template" content="forms-article">
+  <meta name="description" content="Define and test a pure JavaScript custom-function contract, then plan documented Core Components discovery annotations and client-library integration.">
+  <meta name="author" content="Khushwant Singh">
+  <meta name="author-id" content="khushwant-singh">
+  <meta name="article-id" content="custom-function-contracts">
+  <meta name="article-tags" content="Adaptive Forms, Core Components, Rule Editor, Custom Functions">
+  <meta name="article-status" content="draft">
+  <meta name="article-version" content="1">
+  <meta name="technical-verification" content="not-run">
+  <meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+  <main>
+    <div>
+      <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
+      <h1>Make Core Components Custom Functions Predictable for Rule Authors</h1>
+      <p>By <a href="/authors/khushwant-singh">Khushwant Singh</a></p>
+      <p><strong>Tags:</strong> Adaptive Forms, Core Components, Rule Editor, Custom Functions</p>
+      <p><strong>Draft / product not executed.</strong> Only the standalone JavaScript cases described below were run locally. AEM function discovery, client-library deployment and Rule Editor behavior remain untested. This example is not production-ready validation.</p>
+    </div>
+    <div>
+      <p>A synthetic equipment-loan form asks for an asset reference and an optional location prefix. Several authors reuse the same normalization function. One rule passes a number, another omits the prefix, and a third receives a value containing a nonbreaking space. Without a written contract, each author has to guess whether an empty result means “optional,” “invalid” or “the script broke.”</p>
+      <p>This example targets browser-based Adaptive Forms built with Core Components in AEM Forms as a Cloud Service. <strong>Custom functions do not run in Early Access Intent-based Form Filling.</strong> Its server-side rule execution is not a substitute JavaScript runtime. Foundation forms are unsupported in that service too; see Adobe’s <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/agentic-form-filling">current limitations</a>.</p>
+      <h2>Define an author-facing contract</h2>
+      <p>For this deliberately narrow fixture, a reference contains one to twelve ASCII letters or digits. An optional prefix contains one to four. Leading and trailing whitespace is ignored; internal whitespace is rejected. Accepted output is uppercase, with a hyphen between prefix and reference. Invalid inputs return an empty string, never a partial reference.</p>
+      <p>An omitted, null or whitespace-only prefix means “no prefix.” A missing or blank reference is invalid. Numbers, objects and booleans are rejected rather than silently converted. This keeps a numeric value from losing meaningful leading zeros. These are example business rules, not a universal asset-reference standard.</p>
+      <p>Tell rule authors that empty output requires a separate validity decision and an understandable error message. The function itself does not mark a field invalid or block submission. Requiredness and server-side validation remain separate responsibilities; a browser calculation must not become the only enforcement of an authoritative identifier.</p>
+      <h2>Write and test the pure function</h2>
+      <p>The function below has no network calls, DOM access, form objects, clock or shared mutable state. Its discovery annotations use the documented <code>@name</code>, <code>@param</code> and <code>@return</code> forms. The optional prefix uses the documented equals-sign syntax rather than an unsupported JavaScript default parameter.</p>
+      <pre><code class="language-javascript">/**
+ * Normalize an example equipment reference.
+ * @name normalizeLoanReference
+ * @param {string} reference Required asset reference
+ * @param {string=} prefix Optional location prefix
+ * @return {string}
+ */
+function normalizeLoanReference(reference, prefix) {
+  if (typeof reference !== "string") return "";
+  var value = reference.trim();
+  var referencePattern = new RegExp("^[A-Za-z0-9]{1,12}$");
+  if (!referencePattern.test(value)) return "";
+  if (prefix === undefined || prefix === null) prefix = "";
+  if (typeof prefix !== "string") return "";
+  var location = prefix.trim();
+  var prefixPattern = new RegExp("^[A-Za-z0-9]{1,4}$");
+  if (location !== "" &amp;&amp; !prefixPattern.test(location)) return "";
+  return location === ""
+    ? value.toUpperCase()
+    : location.toUpperCase() + "-" + value.toUpperCase();
+}</code></pre>
+      <p>Adobe’s <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/create-and-use-custom-function-core-component/create-and-use-custom-functions">custom-function annotation guide</a> documents a known issue with regular-expression literals, so the example uses <code>new RegExp</code>. It validates ASCII before uppercasing; non-ASCII characters cannot expand into an apparently valid identifier through case conversion.</p>
+      <h3>Edge cases checked locally</h3>
+      <p>Standalone Node assertions covered 23 cases: trimmed lowercase input, preserved leading zeros, omitted/null/blank prefixes, maximum lengths, overlong values, punctuation, internal spaces, a newline, non-ASCII text, a nonbreaking-space boundary, empty input and non-string values. Representative expectations are:</p>
+      <div class="table">
+        <div><div>Inputs</div><div>Expected result</div></div>
+        <div><div><code>" 00ab ", " nw "</code></div><div><code>NW-00AB</code></div></div>
+        <div><div><code>"a1", undefined</code></div><div><code>A1</code></div></div>
+        <div><div><code>"a1", null</code></div><div><code>A1</code></div></div>
+        <div><div><code>"a b", "NW"</code></div><div>Empty string</div></div>
+        <div><div><code>123, "NW"</code></div><div>Empty string</div></div>
+        <div><div><code>"ß", "NW"</code></div><div>Empty string</div></div>
+      </div>
+      <p>These checks exercise ordinary JavaScript only. They do not prove which value a particular form component passes, that AEM parses the annotation, or that a rule displays an error accessibly. Preserve those distinctions in the test report.</p>
+      <h2>Package and annotate the client library</h2>
+      <p><strong>Untested product procedure:</strong> follow Adobe’s <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/create-and-use-custom-function-core-component/custom-function-core-component-create-function">Core custom-function creation guide</a>. Create a <code>cq:ClientLibraryFolder</code> in the application, assign its categories property, include <code>js.txt</code> and the JavaScript file, and cover the folder in the project’s package filter. Use your own application path and category, not an assumed global category.</p>
+      <p>For example, a chosen category could be <code>loan.reference.functions</code>. A <code>js.txt</code> containing the following lines names the file beneath its <code>js</code> directory. This is illustrative packaging text, not a deployed artifact:</p>
+      <pre><code>#base=js
+reference.js</code></pre>
+      <p>The guide documents adding the category through the Guide Container’s Basic tab, in Client library category. Package deployment and form association are both necessary checks. A file present in source control does not establish that the published form loads it.</p>
+      <h2>Use it from the Rule Editor</h2>
+      <p>After deployment, inspect the discovered function name and parameter types before connecting fields. Pass field values for the two string arguments, not component objects. The annotation guide says an empty optional argument is passed as undefined. The implementation handles that explicitly instead of depending on default-parameter syntax.</p>
+      <p>Choose a separate output field for the normalized reference. Avoid a rule that writes its result back into the same source field and repeatedly retriggers itself. On invalid input, clear stale output and display the agreed message through a separately verified rule. Do not interpret an old valid output as acceptance of a newly invalid source value.</p>
+      <h2>Test form-level edge cases</h2>
+      <p>In the target component version, test typing, clearing, paste, prefilled values and changing the prefix after a valid reference. Verify the function appears for another author, the published page loads the correct library, and server-side checks reject an invalid submitted identifier independently of the browser.</p>
+      <p>If discovery fails, inspect JavaScript syntax, package coverage, category association and the documented function-list diagnostics. The creation guide notes parsing errors can leave the discovered list empty. Do not treat successful local Node execution as proof of product integration.</p>
+      <h2>Sources and related drafts</h2>
+      <p>The official annotation, client-library integration and Early Access limitation pages linked above were read. Local pure-code tests are the only executed verification; product steps remain pending.</p>
+      <ul>
+        <li><a href="/blog/custom-submit-contract">Build an explicit submit-action failure contract</a></li>
+        <li><a href="/blog/foundation-accessibility-regression">Test conditional Foundation form interactions</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

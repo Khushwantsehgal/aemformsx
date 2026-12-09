@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Review an Adaptive Form Created with Coworker</title>
+  <meta name="template" content="forms-article">
+  <meta name="description" content="Plan an incremental Coworker Adaptive Forms workflow with field, rule, integration, and submission review checks using a synthetic onboarding brief.">
+  <meta name="author" content="Neeraj Garg">
+  <meta name="author-id" content="neeraj-garg">
+  <meta name="article-id" content="coworker-adaptive-form">
+  <meta name="article-tags" content="Adaptive Forms, Coworker, Rule Editor, Form Data Model">
+  <meta name="article-status" content="draft">
+  <meta name="article-version" content="1">
+  <meta name="technical-verification" content="not-run">
+  <meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+  <main>
+    <div>
+      <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
+      <h1>From Brief to Reviewed Adaptive Form with Coworker</h1>
+      <p>By <a href="/authors/neeraj-garg">Neeraj Garg</a></p>
+      <p><strong>Tags:</strong> Adaptive Forms, Coworker, Rule Editor, Form Data Model</p>
+      <p><strong>Draft · Version 1 · Technical verification: not run.</strong> Documentation-informed workflow only. No live AEM access, form creation, integration calls, or submission tests were performed. All example requirements and prompts are synthetic.</p>
+    </div>
+    <div>
+      <p>Coworker in AEM Forms as a Cloud Service can create and edit Core Components and Edge Delivery Services forms from a brief. Treat the result as an authoring change to review, not proof that validation, integration or submission works.</p>
+      <h2>Give the onboarding brief acceptance checks</h2>
+      <p>A new employee needs a laptop delivered before their first day. A form asking for a name and a delivery address sounds sufficient until someone chooses office pickup, leaves an old address behind, or submits without a manager contact. Those transitions belong in the brief before authoring begins.</p>
+      <p>For this synthetic example, define an Equipment onboarding form with Identity and Delivery panels. Identity contains employee name, work email, start date, and manager email. Delivery contains a Fulfillment choice with Office pickup and Home delivery, plus a Home address field. Exclude payroll details and identity documents. The exercise concerns equipment routing, not a complete HR onboarding process.</p>
+      <p>Write down the expected checks: both email fields accept valid addresses, required fields reject empty submissions, and Home address is visible and required only for Home delivery. Separately decide what should happen to an address when fulfillment changes. A hidden value may still matter to submitted data, so visibility alone cannot satisfy that requirement.</p>
+      <h2>Confirm the authoring route</h2>
+      <p>The documented prerequisites are a valid Experience Manager Forms license and completed Cloud Service Forms onboarding. Confirm Coworker Chat access on the intended environment rather than assuming a license establishes access. Supply the actual author URL and choose Core Components or Edge Delivery Services. Creation and editing support both. Coworker's page-embedding capability is EDS-only.</p>
+      <p>Keep this exercise in an authorized nonproduction environment with synthetic data. The documentation says Coworker discovers available templates and themes. Review the selected result against your project's requirements instead of assuming it found a suitable design. This authoring workflow is separate from customer-facing Intent-based Form Filling.</p>
+      <h2>Create a small form, then inspect it</h2>
+      <p>Substitute your authorized environment details when preparing this prompt. It is an authoring example, not a command executed for this draft.</p>
+      <pre><code>Create a Core Components Adaptive Form named Equipment onboarding
+on the agreed nonproduction author environment.
+Create Identity with Employee name, Work email, Start date,
+and Manager email.
+Create Delivery with Fulfillment, offering Office pickup and
+Home delivery, followed by Home address.
+Do not add other personal-data fields.</code></pre>
+      <p>Open the returned Editor URL. Compare labels, component types, panel order, and choice values with the brief. Check the actual form, not only the chat summary. Add required-field settings and email validation in focused follow-up requests, inspecting each result before continuing. Avoid bundling creation, rules, and submission into one instruction.</p>
+      <p>An attached guidelines document needs special care. Coworker treats it as the complete form specification, so content it omits may be removed. Include every field and disclosure that must survive, or request a narrowly named edit instead. Retain the approved brief for comparison after each revision.</p>
+      <h2>Review a rule as a sequence of states</h2>
+      <pre><code>On Fulfillment, show Home address only when Home delivery is selected.
+Keep the Identity panel and other rules unchanged.</code></pre>
+      <p>Create the referenced fields before requesting the rule. Inspect the saved rule in the appropriate Rule Editor and refresh the form editor after the edit. Request conditional requiredness separately. Test initial load, Office pickup, Home delivery with no address, a completed address, and switching back to pickup. Inspect the resulting payload for stale data against the brief's decision.</p>
+      <p>Coworker can use developer-created custom functions, but does not create those functions. If address normalization requires one, have a developer supply and test it first. Coworker cannot delete rules and edits only one field's rule at a time. Use the Rule Editor for deletion. Checkbox values and repeatable-panel preview behavior also require particular attention under the documented limitations.</p>
+      <h2>Keep lookup services separate from submission</h2>
+      <p>An optional office lookup should name an already configured FDM operation, its event, input mapping, response fields, and failure behavior. A successful lookup does not configure submission. For a new REST integration created through Coworker, the call runs in the browser: the API must be unauthenticated and allow CORS from the form host. Do not paste credentials into chat or remove authentication to fit this route.</p>
+      <p>Configure authenticated APIs through the documented Rule Editor integration configuration. Editing a shared REST integration affects every consuming form, so review those dependencies before changing mappings or endpoints. This draft supplies no endpoint or invented API contract.</p>
+      <h2>Verify the destination before accepting the form</h2>
+      <pre><code>Configure Equipment onboarding to use the administrator-approved
+test submission connector. Identify any missing configuration
+before applying the change.</code></pre>
+      <p>The connector must already exist in Experience Manager. A form has one active submit action, and selecting another replaces it. Multiple destinations require a separately built custom action. Email also needs configured SMTP. Confirm the selected destination and required connector details with its owner.</p>
+      <p>In a later authorized test, submit a synthetic record and inspect the destination for the expected fields. Exercise a destination failure and inspect the user-facing result. Neither a success message nor a chat confirmation proves downstream receipt. Record fragment edits, wizard migration, or other unsupported work as manual follow-up. Publication must wait for these checks and editorial review.</p>
+      <h2>Sources and related drafts</h2>
+      <p>Source checked December 9, 2026: Adobe's <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/forms-use-cases">Forms agentic capabilities</a>, including prerequisites, guidelines replacement, integration requirements, submission configuration, and limitations. Documentation checks do not establish tenant entitlement or runtime behavior.</p>
+      <p>For print-document authoring, read <a href="/blog/coworker-ic-creation">Create an Interactive Communication from an Approved Brief or PDF with Coworker</a> and <a href="/blog/coworker-ic-targeted-edit">Add a Data-Bound Section to an IC Without Rebuilding the Document</a>. Their save and rule boundaries differ from Adaptive Forms.</p>
+    </div>
+  </main>
+</body>
+</html>

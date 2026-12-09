@@ -1,5 +1,5 @@
 {
-  "name": "@adobe/aem-boilerplate",
+  "name": "aem-forms-site",
   "private": true,
   "version": "1.3.0",
   "description": "Starter project for Adobe Helix",
@@ -7,7 +7,12 @@
     "lint:js": "eslint .",
     "lint:css": "stylelint \"blocks/**/*.css\" \"styles/*.css\"",
     "lint": "npm run lint:js && npm run lint:css",
-    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix"
+    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix",
+    "test:blog": "node --test test/blog-data.test.mjs",
+    "test:da": "node --test test/prepare-da.test.mjs",
+    "prepare:da": "node tools/prepare-da.mjs",
+    "dev": "aem up --local",
+    "studio": "aem up --studio"
   },
   "repository": {
     "type": "git",
@@ -20,11 +25,12 @@
   },
   "homepage": "https://github.com/adobe/aem-boilerplate#readme",
   "devDependencies": {
-    "@babel/eslint-parser": "7.29.17",
+    "@babel/eslint-parser": "7.29.13",
     "eslint": "8.57.1",
     "eslint-config-airbnb-base": "15.0.0",
     "eslint-plugin-import": "2.32.0",
-    "stylelint": "18.2.0",
-    "stylelint-config-standard": "41.1.0"
+    "stylelint": "18.1.0",
+    "stylelint-config-standard": "41.1.0",
+    "@adobe/aem-cli": "^16.22.29"
   }
 }

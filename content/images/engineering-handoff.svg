@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="412" viewBox="0 0 640 412" role="img" aria-labelledby="title">
+  <title id="title">Validation, submission and review handoff</title>
+  <rect width="640" height="412" fill="#fbf1e7"/>
+  <g fill="#fff" stroke="#945416" stroke-width="2">
+    <rect x="38" y="144" width="156" height="124" rx="8"/>
+    <rect x="242" y="144" width="156" height="124" rx="8"/>
+    <rect x="446" y="144" width="156" height="124" rx="8"/>
+  </g>
+  <g fill="none" stroke="#945416" stroke-width="3">
+    <path d="M83 183l13 13 27-29m-42 45h70m129-36h80m-80 17h60m-60 17h80m129-33h62m-62 17h62m-62 17h62M202 206h30m-10-8 10 8-10 8m184-8h30m-10-8 10 8-10 8"/>
+  </g>
+  <g fill="#713d0c" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+    <text x="116" y="245">Validate</text>
+    <text x="320" y="245">Submit</text>
+    <text x="524" y="245">Review</text>
+  </g>
+</svg>

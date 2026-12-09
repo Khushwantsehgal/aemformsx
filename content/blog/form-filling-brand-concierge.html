@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Brand Concierge and Form Filling: Integration Boundaries</title>
+  <meta name="template" content="forms-article">
+  <meta name="description" content="Plan the ownership, privacy and readiness checks for a potential Brand Concierge and Early Access AEM Forms form-filling integration.">
+  <meta name="author" content="Anurag Sharma">
+  <meta name="author-id" content="anurag-sharma">
+  <meta name="article-id" content="form-filling-brand-concierge">
+  <meta name="article-tags" content="Adaptive Forms, Form Filling, Brand Concierge">
+  <meta name="article-status" content="draft">
+  <meta name="article-version" content="1">
+  <meta name="technical-verification" content="not-run">
+  <meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<main>
+  <div>
+    <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
+    <h1>From Brand Concierge to Form Completion: Integration Boundaries to Verify</h1>
+    <p>By <a href="/authors/anurag-sharma">Anurag Sharma</a></p>
+    <p><strong>Tags:</strong> Adaptive Forms, Form Filling, Brand Concierge</p>
+    <p><strong>Draft · Early Access · Technical verification not run.</strong> Architecture and readiness guidance only. The exact Brand Concierge connector and integration procedure are unverified. No product scenario has been executed.</p>
+  </div>
+  <div>
+    <p>A visitor researching office equipment asks a brand assistant for a sales follow-up. The conversation already contains product preferences. Before those preferences become a submitted lead, someone must decide which form applies, which details may cross the product boundary, and what counts as completion.</p>
+    <p>Adobe's April 20, 2026 <a href="https://business.adobe.com/blog/introducing-agentic-innovations-adobe-experience-manager-forms">Forms announcement</a> names Brand Concierge as an onsite conversational experience for form filling. That establishes the use case. It does not establish a native, self-service Forms connector, its availability in a particular tenant, or a supported deployment recipe.</p>
+
+    <h2>Separate the product promise from the connection</h2>
+    <p>The <a href="https://experienceleague.adobe.com/en/docs/brand-concierge/content/documentation/skills-and-integrations">Brand Concierge framework</a> distinguishes a skill's behavior from an integration's backend access. Instructions can describe when to collect a lead, but cannot create that access. The inspected integration catalog does not establish a Forms connector. A connector outside the catalog needs engineering.</p>
+    <p>For a proposed architecture, give the Concierge behavior responsibility for recognizing an enquiry and explaining the handoff. Give an authorized integration responsibility for communicating with the Forms service. Treat that division as a design proposal until Adobe verifies the supported connection. Do not repurpose an unrelated catalog integration merely because it supports MCP.</p>
+    <p>The Forms side also has prerequisites. Intent-based Form Filling is Early Access for AEM Forms as a Cloud Service, supporting published Core Components and Edge Delivery Services forms with a configured submit action. Foundation Components forms are unsupported. Custom functions and browser-only behavior, including browser-dependent navigation and captcha rules, do not run in the conversation service.</p>
+
+    <h2>Assign ownership through one synthetic enquiry</h2>
+    <p>Use a deliberately small lead-enquiry fixture for architecture review. All names and values below are synthetic. These are proposed business inputs, not service fields or a protocol example.</p>
+    <pre><code>Enquiry: office equipment consultation
+Contact: Morgan Vale
+Email: morgan.vale@example.com
+Interest: an office coffee machine
+Team size: 24
+Optional message: installation advice
+Correction to rehearse: team size changes to 42</code></pre>
+    <p>Before collection, the experience should explain the purpose and approved destination of the enquiry. Avoid silently converting product-research chat into a lead. The architecture review must decide whether any existing chat details can be reused, what the visitor must approve, and which component records that decision.</p>
+    <h3>Discovery and collection</h3>
+    <p>Keep form discovery focused on intent, such as "office equipment consultation." Clear form titles and descriptions help the service match requests. Product advice and lead submission can overlap in language, so review Concierge triggers for ambiguity and provide a safe clarification path.</p>
+    <p>After a form is selected, the Forms service should remain authoritative for its supported questions, validation and conditional rules. The surrounding experience relays those outcomes. An invalid email must produce a correction request without discarding the accepted team size. Never fill a required answer from an assistant's guess.</p>
+    <h3>Review and completion</h3>
+    <p>The visitor must see a summary before confirming submission. Rehearse the change from 24 to 42 and require the updated summary to be reviewed. Prior approval must not authorize newly changed answers. An optional message can remain empty, subject to the form's supported rules.</p>
+    <p>Submission runs asynchronously. The integration must check its status and report the documented result. A displayed thank-you must not imply that sales contacted the visitor, or even that a downstream business process finished, unless separate evidence establishes that outcome.</p>
+
+    <h2>Draw the privacy boundary before collecting data</h2>
+    <p>The <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/agentic-form-filling">Forms service guide</a> describes masking personal data in natural-language form answers before AI field extraction. It explicitly excludes form-discovery text. Do not insert Morgan's email into a discovery request.</p>
+    <p>That service protection does not describe Brand Concierge's own processing, an external assistant's processing, application logs, or transcript retention. Review each separately. The service restores real values for form processing and sends the collected data to the configured submit action. Its temporary session storage policy is not a retention policy for the receiving business system.</p>
+
+    <h2>Require a readiness decision with evidence</h2>
+    <p>Before implementation, obtain Early Access entitlement and an authorized integration contract. Confirm the exact supported Brand Concierge connection, credential handling, permitted operations, tenant restrictions and operational owner. The public sources inspected here supply no runnable connector recipe.</p>
+    <p>Then agree on failure acceptance checks. A canceled conversation before submission must submit nothing. After submission starts, cancellation is unavailable. A session expires after 24 hours without activity, so an expired conversation needs an explicit restart rather than a claim that its answers were recovered. Test a service failure and an uncertain submission result without automatically creating a second lead.</p>
+    <p>A follow-up hands-on guide needs connector evidence, an authorized test environment and recorded results for correction, confirmation, asynchronous status, expiry and failure. Until those gates are met, keep the proposed handoff in architecture review and retain an approved existing enquiry route.</p>
+
+    <h2>Sources and related drafts</h2>
+    <p>Sources checked December 9, 2026: <a href="https://business.adobe.com/blog/introducing-agentic-innovations-adobe-experience-manager-forms">Adobe announcement, April 20, 2026</a>, <a href="https://experienceleague.adobe.com/en/docs/brand-concierge/content/documentation/skills-and-integrations">Brand Concierge Skills and Integrations Framework</a> and <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/agentic-form-filling">Intent-based Form Filling guide</a>. Announcement language is not an integration contract.</p>
+    <p>Related: <a href="/blog/form-filling-mcp">Complete an Adaptive Form from an MCP-Capable AI Assistant</a> and <a href="/blog/form-filling-custom-ui">Build a Conversational Form UI Around the Form-Filling Service Lifecycle</a>.</p>
+  </div>
+</main>
+</body>
+</html>

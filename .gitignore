@@ -11,3 +11,11 @@ helix-importer-ui
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md
+
+.env
+.env.*
+
+.hlx/.da-token*.json
+*.log
+content/.aem-studio*
+.da-export/

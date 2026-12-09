@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Create an Interactive Communication with Coworker</title>
+  <meta name="template" content="forms-article">
+  <meta name="description" content="Use a synthetic service notice to plan Coworker IC creation, source reconstruction, template protections, PDF review, and manual saving.">
+  <meta name="author" content="Sakshi Arora">
+  <meta name="author-id" content="sakshi-arora">
+  <meta name="article-id" content="coworker-ic-creation">
+  <meta name="article-tags" content="Interactive Communications, Coworker">
+  <meta name="article-status" content="draft">
+  <meta name="article-version" content="1">
+  <meta name="technical-verification" content="not-run">
+  <meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+  <main>
+    <div>
+      <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
+      <h1>Create an Interactive Communication from an Approved Brief or PDF with Coworker</h1>
+      <p>By <a href="/authors/sakshi-arora">Sakshi Arora</a></p>
+      <p><strong>Tags:</strong> Interactive Communications, Coworker</p>
+      <p><strong>Draft · Version 1 · Technical verification: not run.</strong> No live AEM instance was accessed. The source document, prompts, and review cases below are synthetic proposals, not evidence of generated or tested output.</p>
+    </div>
+    <div>
+      <p>Coworker can create a Cloud Interactive Communication (IC) from an approved brief, PDF or image. The author still owns wording, template permissions and PDF review, and must save accepted edits manually in the IC Editor.</p>
+      <h2>A service notice with two kinds of authority</h2>
+      <p>Consider a fictional equipment-maintenance company preparing a printed visit notice. Its approved brief supplies the wording. An older PDF supplies a useful arrangement of headings and a service checklist. The PDF also contains an obsolete contact number. Asking Coworker to recreate everything would leave the content decision unresolved.</p>
+      <p>For this exercise, the brief takes precedence over the PDF whenever they disagree. The notice has Visit details, Preparation, and Service checklist sections. Its fixed instruction reads, "Keep the equipment access panel clear before the technician arrives." Appointment reference and visit date are blank fields. Service checklist has Task and Completed columns with four blank body rows. These are invented editorial requirements, not product defaults.</p>
+      <p>Specify the recipient's action. A blank date field is different from a printed date, and a column headed Completed does not establish whether its cells are text or selectable controls. Resolve those choices before authorizing creation. Here, Completed cells are blank text cells intended for handwritten marks on the printed notice.</p>
+      <h2>Choose where creation begins</h2>
+      <p>Interactive Communications use the print, or Document of Record, channel in this workflow. They are not Adaptive Forms for collecting submissions. You need an AEM Forms as a Cloud Service environment with IC authoring, permission to create the intended asset, and Coworker access with IC capabilities enabled. Confirm the environment and destination folder before starting.</p>
+      <p>Start a new communication in Coworker. Starting a conversation from an IC Editor session instead targets the open communication. If a reusable design is required, ask which enabled templates are available and choose one explicitly. An unavailable named template requires a decision about alternatives, not an assumption that the requested template was used.</p>
+      <p>A communication author and a template author have different responsibilities. A document request does not authorize editing the source template. Keep headers, footers, and content or layout locks intact. Even a readable component may be protected from editing.</p>
+      <h2>Turn the brief into an explicit build request</h2>
+      <pre><code>Prepare a separate new IC named maintenance-visit-notice,
+titled Maintenance visit notice, in the agreed draft folder
+on the authorized nonproduction environment.
+Use the enabled template we selected.
+Follow the supplied brief for wording and field choices.
+Use the attached PDF only as a layout reference.
+Do not carry over its contact number or sample appointment values.
+Before building, recap the sections, fixed text, fields,
+and checklist structure for approval.</code></pre>
+      <p>The prompt deliberately leaves environment details to the authorized author rather than inventing an instance URL. Review the whole proposed scope, including the four body rows and separate header row. Selecting a suggested item during discussion is not approval of the editor changes. Correct the recap before proceeding.</p>
+      <h3>When a PDF is the main starting point</h3>
+      <p>Attach a readable PDF or supported image and state whether it should produce a separate asset. For a template-plus-source workflow, create the IC from the enabled template first, open the result, then request reconstruction only within editable document content. Do not ask the source attachment to override template ownership.</p>
+      <p>Usable extraction is a prerequisite. An unreadable scan or unavailable extraction service blocks reconstruction. Convert Word, Excel, or PowerPoint material to a suitable PDF or image, or paste its content as a brief. A printed value in the source does not prove that the corresponding component should be editable, selected, or data-bound.</p>
+      <h2>Compare content before comparing appearance</h2>
+      <p>After creation, open the returned editor link. Compare every controlled sentence against the brief, especially negations and contact details. Check that sample appointment values did not become defaults. Confirm the instruction is fixed text, the date is a field, and the checklist contains the intended blank cells rather than invented maintenance records.</p>
+      <p>Then inspect component types, section order, column order, and widths. Exact visual replication is not guaranteed. If the PDF's arrangement cannot fit the approved wording, preserve the wording and ask for an explicit layout adjustment. Do not silently shorten the instruction to make a page look closer to the source.</p>
+      <p>If personalization is later required, prepare and attach the appropriate model through the supported workflow. Coworker's model-driven authoring covers supported nonrepeating scalar fields and simple groups. It does not attach or replace the model or generate repeating tables from arrays. A four-row blank checklist is not proof of dynamic collection binding.</p>
+      <h2>Review print output and persist accepted edits</h2>
+      <p>Generate a PDF preview with No Data to inspect the blank notice. Where bindings exist, repeat with schema-matched local JSON or configured model sample data. The preview guide notes that model sample data must be saved in the FDM on first use or the preview may appear to have no data. Diagnose that setup before assuming a binding failed.</p>
+      <p>Check long appointment references, wrapped instructions, table headers, and page breaks. Inspect every page affected by a header or footer. Conditional rules and XFA scripts generated in conversation remain draft-and-review material: Coworker's IC authoring tools do not attach or execute them. Use supported manual IC rule configuration as separate work.</p>
+      <p>Live edits are not saved automatically. Inspect accepted changes and select Save in the IC Editor. Later, verify persistence by reopening the intended asset under your review procedure. Saving is not publishing, and neither source reconstruction nor this checklist establishes legal or regulatory compliance.</p>
+      <h2>Sources and related drafts</h2>
+      <p>Checked December 9, 2026: <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/interactive-communication-use-cases">Interactive Communications agentic capabilities</a> and <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/interactive-communication/howto/generate-pdf-preview">PDF Preview in Interactive Communication Editor</a>. Source review covered creation context, reconstruction limits, permissions, model scope, preview modes, and manual Save. None was tested on a tenant.</p>
+      <p>Continue with <a href="/blog/coworker-ic-targeted-edit">Add a Data-Bound Section to an IC Without Rebuilding the Document</a>. For data-collection authoring, see <a href="/blog/coworker-adaptive-form">From Brief to Reviewed Adaptive Form with Coworker</a>.</p>
+    </div>
+  </main>
+</body>
+</html>

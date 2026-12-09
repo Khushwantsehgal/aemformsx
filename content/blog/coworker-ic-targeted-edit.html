@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Add a Data-Bound IC Section with Coworker</title>
+  <meta name="template" content="forms-article">
+  <meta name="description" content="Plan a narrowly scoped Coworker IC insertion with scalar model binding, preservation checks, lock handling, PDF review, and manual Save.">
+  <meta name="author" content="Sakshi Arora">
+  <meta name="author-id" content="sakshi-arora">
+  <meta name="article-id" content="coworker-ic-targeted-edit">
+  <meta name="article-tags" content="Interactive Communications, Coworker, Form Data Model">
+  <meta name="article-status" content="draft">
+  <meta name="article-version" content="1">
+  <meta name="technical-verification" content="not-run">
+  <meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+  <main>
+    <div>
+      <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
+      <h1>Add a Data-Bound Section to an IC Without Rebuilding the Document</h1>
+      <p>By <a href="/authors/sakshi-arora">Sakshi Arora</a></p>
+      <p><strong>Tags:</strong> Interactive Communications, Coworker, Form Data Model</p>
+      <p><strong>Draft · Version 1 · Technical verification: not run.</strong> This is a proposed review procedure, not a completed product exercise. No live AEM access, edits, binding tests, PDF generation, or persistence checks were performed. All service-record details are synthetic.</p>
+    </div>
+    <div>
+      <p>In AEM Forms as a Cloud Service, Coworker can add a section to the Interactive Communication (IC) open in the editor and bind supported nonrepeating fields from its attached model. Scope that edit so approved content stays intact.</p>
+      <h2>The change request is one section</h2>
+      <p>A fictional workshop's existing service record contains Asset details, Work completed, and Collection instructions. Its author wants to insert Return condition between the last two panels, with a Condition description field drawn from an attached model. Reconstructing the whole record would expose approved wording and existing bindings to unnecessary change.</p>
+      <p>Define the preservation boundary before opening chat. Asset identifiers, the work table, collection wording, existing bindings, and template-owned headers and footers must remain unchanged. The new field has no authored default. Its eventual value comes from the approved test data, not from a guessed assessment of the equipment.</p>
+      <h2>Establish the baseline in the intended editor</h2>
+      <p>Confirm IC authoring permissions in the Cloud Service environment and Coworker access with IC capabilities enabled. Open the intended communication in a connected IC Editor session, then start Coworker Chat there. Requests from that session target the open document. Check the title and asset location before proceeding, especially when several draft records look alike.</p>
+      <p>The form data model must already be attached and contain a supported field for the request. This example assumes a string property identified in the model as <code>/serviceRecord/returnCondition</code>. That path is a synthetic design choice, not a standard AEM schema. Use the actual model's unambiguous property, including its type, in a real exercise.</p>
+      <pre><code>Inspect the open service record without editing it.
+Report panel order, existing field bindings, and available
+content or layout lock information.
+Identify the attached model's scalar property for Return condition.
+If that match is ambiguous, ask before proposing a change.</code></pre>
+      <p>Record the existing panel sequence and bindings. Generate an authorized baseline PDF using synthetic data, noting page count and footer positions. Inspection does not establish edit permission, and a missing lock report is not permission to change everything.</p>
+      <h2>Approve an insertion with named boundaries</h2>
+      <pre><code>Propose a Return condition panel between Work completed
+and Collection instructions, containing one blank text field
+labeled Condition description.
+Preserve all existing content, bindings, and panel order.
+Respect template-owned content and locks.
+Do not rebuild the record or modify its source template.
+Show the complete insertion scope before applying it.</code></pre>
+      <p>Review the recap for duplicate panels, extra fields, and guessed values. Coworker can discuss incomplete requirements without editing the document. Approve only the agreed insertion. In a positioned layout, the documented behavior is to shift subsequent sections and create a page if needed while retaining content and order. That still needs output inspection.</p>
+      <p>If the panel already exists, confirm its fields and position. The documented response for an already-satisfied request is no change, not duplicate content. Inspect an uncertain result before repeating the insertion prompt.</p>
+      <h3>Bind after the structure is correct</h3>
+      <pre><code>Bind Condition description in Return condition to the confirmed
+string property /serviceRecord/returnCondition in the attached model.
+Keep its authored default blank.
+Preserve its label and all other fields and bindings.</code></pre>
+      <p>Separate the binding request from insertion so the author can inspect each result. Verify the selected component and model property in the editor. A blank authored default is compatible with a populated data-driven preview: the preview should display the supplied model value, not remain blank regardless of data.</p>
+      <p>This Coworker workflow supports nonrepeating scalar fields and simple groups. It does not attach or replace a schema, infer missing bindings, or create repeating tables from arrays. If Return condition is available only inside a repeating inspection history, stop and redesign or use the supported manual authoring workflow. The broader editor's binding capabilities do not expand Coworker's narrower authoring scope.</p>
+      <h2>Compare the result against failure cases</h2>
+      <p>Run a No Data preview first. The new field must not contain invented condition text. Next use schema-matched synthetic data with "Surface clean, protective cover missing" as the field value. Confirm that it appears in the new section and that existing asset and work fields retain their own values.</p>
+      <p>Try an empty string, an absent property, and a long description as separate later tests. These are proposed cases, not promises about missing-value behavior. Record what the environment does and decide whether the result meets the communication's requirements. Check text wrapping and every displaced panel, including Collection instructions on a new page.</p>
+      <p>Compare the baseline and revised PDFs for changes outside scope. A different page count can be justified by insertion, but a missing table row or altered collection paragraph cannot. If using FDM sample data, save the samples first as the preview guide requires. An apparently empty preview needs diagnosis before any speculative rebinding.</p>
+      <h2>Handle restrictions, then save manually</h2>
+      <p>A lock or uncertain permission is a stopping condition. Coworker does not unlock components or alter the source template to bypass a document restriction. Refer a required shared-layout change to a separately authorized template workflow. Fragment insertion also remains manual in the IC Editor.</p>
+      <p>Do not add a conversational request to "execute a rule" as a shortcut for unsupported behavior. Generated IC conditional rules and XFA scripts are draft-and-review only, not automatically attached or executable. Supported manual rule work belongs in the IC Rule Editor and needs separate validation.</p>
+      <p>Inspect the accepted canvas changes and select Save in the IC Editor. Live edits are neither saved nor published automatically. Reopen the asset during subsequent verification to confirm persistence, then retain the before/after comparison and unresolved defects for the next reviewer.</p>
+      <h2>Sources and related drafts</h2>
+      <p>Checked December 9, 2026: <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/interactive-communication-use-cases">Interactive Communications agentic capabilities</a>, <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/interactive-communication/howto/configure-data-binding">Data Binding in Interactive Communication Editor</a>, and <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/interactive-communication/howto/generate-pdf-preview">PDF Preview</a>. The Coworker-specific guide governs the narrower automation limits. Product checks remain unrun.</p>
+      <p>For a new asset, read <a href="/blog/coworker-ic-creation">Create an Interactive Communication from an Approved Brief or PDF with Coworker</a>. Compare its print workflow with <a href="/blog/coworker-adaptive-form">From Brief to Reviewed Adaptive Form with Coworker</a>.</p>
+    </div>
+  </main>
+</body>
+</html>

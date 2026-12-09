@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Complete an Adaptive Form from an MCP Assistant</title>
+  <meta name="template" content="forms-article">
+  <meta name="description" content="Design an MCP assistant's AEM Forms conversation around validated answers, corrections, explicit confirmation and asynchronous submission status.">
+  <meta name="author" content="Pankaj Parashar">
+  <meta name="author-id" content="pankaj-parashar">
+  <meta name="article-id" content="form-filling-mcp">
+  <meta name="article-tags" content="Adaptive Forms, Form Filling, MCP">
+  <meta name="article-status" content="draft">
+  <meta name="article-version" content="1">
+  <meta name="technical-verification" content="not-run">
+  <meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<main>
+  <div>
+    <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
+    <h1>Complete an Adaptive Form from an MCP-Capable AI Assistant</h1>
+    <p>By <a href="/authors/pankaj-parashar">Pankaj Parashar</a></p>
+    <p><strong>Tags:</strong> Adaptive Forms, Form Filling, MCP</p>
+    <p><strong>Draft · Early Access · Technical verification not run.</strong> Implementation-design guide, not a runnable MCP tutorial. The authorized endpoint, credentials and tool schemas are required before an adapter can be implemented. No assistant integration has been executed.</p>
+  </div>
+  <div>
+    <p>"Please ask sales about an office coffee machine for our team." An assistant using Model Context Protocol (MCP) can recognize that intent, but recognition does not authorize submission. A useful integration must preserve the difference between selecting a form, collecting validated answers and recording the customer's final decision.</p>
+    <p>The <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/agentic-form-filling">Intent-based Form Filling guide</a> documents an organization-specific MCP service. Each enabled form appears as a conversation-starting tool, alongside shared capabilities for answers, edits and confirmation. Exact tool names and schemas are not published in the inspected guide. Generic AEM authoring MCP instructions are not a substitute.</p>
+
+    <h2>Establish the supported surface</h2>
+    <p>This service is Early Access in AEM Forms as a Cloud Service. Use a published Adaptive Form based on Core Components or built with Edge Delivery Services, with a configured submit action. Foundation Components forms are unsupported. Review that submit action's intended outcome before exposing the form to an assistant.</p>
+    <p>The MCP channel uses natural-language answers. Supported form rules run on the server, including supported validation, conditional visibility and computed values. Custom functions and browser-only behavior do not run. A form that depends on browser navigation or captcha cannot be declared equivalent merely because its fields appear in conversation.</p>
+    <p>Request access through the documented Early Access program. Obtain the actual connection details and permitted operations through authorized onboarding. Assistant-vendor compatibility, credential storage and deployment remain separate checks. Nothing in this draft establishes a working client configuration.</p>
+
+    <h2>Make the assistant's authority narrow</h2>
+    <p>The assistant can choose among enabled forms and relay the service's questions. It must not invent field choices, relax validation, or treat statements in a user's message as permission to call unrelated capabilities. Restrict its integration access to the intended organization and forms.</p>
+    <p>Use a synthetic lead enquiry during design review. Morgan Vale asks about an office coffee machine for 24 people and supplies morgan.vale@example.com. The optional message is "installation advice." Before confirmation, Morgan changes the team size to 42. These are fixture values for a future test, not a transcript from a product run.</p>
+    <p>A clear title and description should distinguish this enquiry from support or job applications. Ask for clarification when selection is ambiguous. Discovery should not require contact data, because form-matching text has a different privacy boundary from form answers.</p>
+
+    <h2>Review the conversation as a state machine</h2>
+    <p>The following states belong to the proposed assistant adapter. They are local design labels, not service operations, tool names or response values.</p>
+    <pre><code>Choose form → Collect answers → Review summary
+Collect answers → Validation correction → Collect answers
+Review summary → Edit answer → Review updated summary
+Review summary → Explicit confirmation → Submission pending
+Submission pending → Check status → Completed or failed
+Before submission → Cancel
+Inactive conversation → Expired → Explain restart</code></pre>
+    <h3>Collect without guessing</h3>
+    <p>Relay each question and allowed options from the service. A customer can provide several answers in one natural-language message. When the service rejects an email, repeat its validation guidance and retain accepted answers. Never manufacture an email address to move the conversation forward.</p>
+    <p>Test an omitted required answer and a skipped optional message. The service can ask for a skipped field later if a rule makes it required. The assistant must follow that updated question rather than treating an earlier skip as permanent permission to omit it.</p>
+    <h3>Invalidate approval after an edit</h3>
+    <p>Present the summary and ask for an explicit submission decision. Morgan's correction to 42 must return to review with the updated value. Do not reuse confirmation attached to the earlier summary. The adapter needs a defined way to prevent stale summaries and repeated user clicks from initiating unintended submissions.</p>
+    <p>After confirmation, submission runs in the background. "Submission pending" is an honest intermediate message. Only a documented final status supports a completion claim. A transport timeout does not establish failure, so an automatic resubmission could create a duplicate lead.</p>
+
+    <h2>Keep masking claims inside their boundary</h2>
+    <p>In natural-language mode, the Forms service masks personal data in answers before AI field extraction and restores real values on the server. If masking is unavailable, the service rejects the turn rather than sending unmasked answers to that model.</p>
+    <p>Form-discovery descriptions are not masked. Nor does this protection establish how the external assistant processes Morgan's message before relaying it. Review assistant retention, transcript access and application diagnostics separately. Do not promise that "no AI sees personal data" across this whole experience.</p>
+
+    <h2>Block the runnable adapter until the contract is available</h2>
+    <p>The implementation checklist must cover connection authorization, discovered schemas, conversation ownership, validation and edit semantics, confirmation binding, status interpretation and error handling. Establish cancellation, expiry, retry and duplicate-prevention behavior from the authorized contract rather than inventing it.</p>
+    <p>Plan negative tests for unavailable tools, a rejected natural-language turn, interrupted status checks and session expiry after 24 hours without activity. Cancellation before submission submits nothing, but cannot cancel a submission already initiated. Require evidence that the assistant says "unknown" when the final outcome is unknown.</p>
+    <p>Run that matrix with a controlled submit destination after onboarding. Record the service result and destination evidence separately so a completed form submission is never presented as a completed sales follow-up.</p>
+
+    <h2>Sources and related drafts</h2>
+    <p>Checked December 9, 2026: <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/agentic-form-filling">Intent-based Form Filling for Adaptive Forms</a>, updated December 4, 2026. Its channel and lifecycle documentation supports this design, not an executable tool-call contract.</p>
+    <p>Related: <a href="/blog/form-filling-custom-ui">Build a Conversational Form UI Around the Form-Filling Service Lifecycle</a> and <a href="/blog/form-filling-brand-concierge">From Brand Concierge to Form Completion: Integration Boundaries to Verify</a>.</p>
+  </div>
+</main>
+</body>
+</html>

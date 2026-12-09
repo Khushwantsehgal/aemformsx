@@ -51,6 +51,7 @@ function relatedStories(data, current) {
     .slice(0, 5);
   if (!articles.length) return null;
   const region = element('aside', 'article-related');
+  region.hidden = true;
   const heading = element('h2', '', 'Related Stories');
   heading.id = 'related-stories';
   region.setAttribute('aria-labelledby', heading.id);

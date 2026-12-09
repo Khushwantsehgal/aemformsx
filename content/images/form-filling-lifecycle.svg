@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="412" viewBox="0 0 640 412" role="img" aria-labelledby="title">
+  <title id="title">Start, collect, confirm and submit lifecycle</title>
+  <rect width="640" height="412" fill="#eaf4f1"/>
+  <g fill="#fff" stroke="#227358" stroke-width="2">
+    <rect x="100" y="88" width="180" height="90" rx="8"/>
+    <rect x="360" y="88" width="180" height="90" rx="8"/>
+    <rect x="360" y="234" width="180" height="90" rx="8"/>
+    <rect x="100" y="234" width="180" height="90" rx="8"/>
+  </g>
+  <g fill="none" stroke="#227358" stroke-width="3">
+    <path d="M296 133h48m-10-8 10 8-10 8m116 53v25m-8-10 8 10 8-10M344 279h-48m10-8-10 8 10 8M190 219v-25m-8 10 8-10 8 10"/>
+  </g>
+  <g fill="#15533e" font-family="Arial, sans-serif" font-size="22" text-anchor="middle">
+    <text x="190" y="141">Start</text>
+    <text x="450" y="141">Collect</text>
+    <text x="450" y="287">Confirm</text>
+    <text x="190" y="287">Submit</text>
+  </g>
+</svg>

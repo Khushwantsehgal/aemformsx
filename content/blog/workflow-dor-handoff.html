@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keep Form Data, Attachments and DoR Together</title>
+  <meta name="template" content="forms-article">
+  <meta name="description" content="Plan a Forms workflow review packet with explicit data, attachment and Document of Record mappings, including external-storage variables and acceptance checks.">
+  <meta name="author" content="Pankaj Parashar">
+  <meta name="author-id" content="pankaj-parashar">
+  <meta name="article-id" content="workflow-dor-handoff">
+  <meta name="article-tags" content="Adaptive Forms, Workflows, Document of Record">
+  <meta name="article-status" content="draft">
+  <meta name="article-version" content="1">
+  <meta name="technical-verification" content="not-run">
+  <meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+  <main>
+    <div>
+      <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
+      <h1>Keep Form Data, Attachments and the Document of Record Together Through Review</h1>
+      <p>By <a href="/authors/pankaj-parashar">Pankaj Parashar</a></p>
+      <p><strong>Tags:</strong> Adaptive Forms, Workflows, Document of Record</p>
+      <p><strong>Draft / product not executed.</strong> This Cloud Forms workflow design is based on official documentation. All configuration steps and acceptance cases are proposed and untested. No workflow, storage connection or generated PDF has been exercised.</p>
+    </div>
+    <div>
+      <p>A facilities team receives a synthetic equipment-replacement request. Its review packet contains structured answers, a photograph and a Document of Record (DoR). An Inbox task can look complete while presenting yesterday’s data, no photograph or a PDF generated before the reviewer’s correction. The task’s existence is only the first acceptance check.</p>
+      <p>This walkthrough plans a Core Components browser form invoking an AEM Forms as a Cloud Service workflow. Confirm the selected form’s DoR configuration and the target environment’s supported storage setup before implementation. The example packet names below are local design choices, not reserved product identifiers.</p>
+      <h2>Define the review packet</h2>
+      <p>Use a synthetic request reference, equipment category, replacement reason, one harmless image and a generated PDF. Make the reference visible in the form and DoR so a reviewer can compare them without examining repository internals. Keep a separate expected-values sheet for testing; do not treat a file’s presence as proof of its contents.</p>
+      <p>Distinguish three file groups: files uploaded by the requester, attachments added by the reviewer, and the DoR. They may all be documents, but they have different origins and lifecycles. Decide whether review edits replace the current packet or create a retained revision. This article does not assume that AEM automatically versions that business packet as a unit.</p>
+      <h2>Map submission data and files</h2>
+      <p>The official <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/integrate/set-submit-action/configure-submit-action-workflow">Invoke an AEM Workflow submit-action guide</a> distinguishes payload-relative storage from workflow variables. For Core Components, it documents selecting the workflow model and separate destinations for data, attachments and DoR in the container’s Submission settings.</p>
+      <p><strong>Untested product procedure:</strong> create the variables in an authorized test workflow model first, then select that model and map each destination in the submit action. Next, inspect every downstream step’s input and output settings. Similar-looking destination fields do not establish that both steps reference the same object.</p>
+      <div class="table">
+        <div><div>Packet member</div><div>Payload-mode example</div><div>Variable-mode design</div></div>
+        <div><div>Submitted data</div><div><code>review/data.json</code></div><div><code>requestData</code>: JSON for this fixture</div></div>
+        <div><div>Requester files</div><div><code>review/uploads</code></div><div><code>requestFiles</code>: ArrayList of Document</div></div>
+        <div><div>Generated DoR</div><div><code>review/record.pdf</code></div><div><code>requestRecord</code>: Document</div></div>
+        <div><div>Reviewer-added files</div><div><code>review/reviewer-files</code></div><div><code>reviewFiles</code>: ArrayList of Document</div></div>
+      </div>
+      <p>These are alternatives, not instructions to configure both modes. Match the actual submission format; a JSON variable is not an implicit XML converter. Adobe’s <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/create-form-centric-workflows/aem-forms-workflow-step-reference">Forms-centric workflow step reference</a> lists Document, XML or JSON for Assign Task data and an ArrayList of Document for attachment collections.</p>
+      <h3>External storage changes the contract</h3>
+      <p>When the model is marked for external storage, the step reference allows only variables for storing or retrieving data files and attachments. The submit-action guide likewise requires variable destinations for the externally stored workflow. Do not carry payload-relative paths into that configuration simply because they worked in another model.</p>
+      <p>Before changing an existing model to external storage, inventory and remap submission plus every consuming step. Adobe also documents that Assign Task draft saving and task-history retrieval are disabled for externally stored workflow models, and Inbox Save is disabled. Put that difference into acceptance expectations rather than reporting it as an unexpected regression.</p>
+      <h2>Configure the review task</h2>
+      <p>Choose the task’s purpose deliberately. Assign Task supports an editable Adaptive Form, a read-only Adaptive Form or a non-interactive PDF. A review-only decision may not need editable answers; an amend-and-approve task does. Specify the assignee or group and test with its real non-administrator permissions.</p>
+      <p>Map Pre-populated input data and attachments separately from Submitted information outputs. If the task allows reviewer attachments, configure its distinct output task-attachments destination too. Reusing the requester-file variable without a deliberate merge policy makes it hard to distinguish newly supplied evidence from original uploads.</p>
+      <h2>Verify the Document of Record</h2>
+      <p>The step reference makes DoR generation conditional: relevant DoR configuration or a form-template-based form is required for documented PDF-rendering options. Assign Task’s Save Document of Record option is available for the Adaptive Form type. With Relative to Payload selected, an empty path means that DoR is not generated. Do not assume a blank field means “use the default.”</p>
+      <p>For this fixture, compare the request reference and replacement reason inside the PDF against the reviewed values. If an editable review changes the reason, define when the accepted PDF is regenerated and retained. An earlier PDF may legitimately represent the original submission, but it must not be presented as the amended record.</p>
+      <h2>Test missing attachments and task completion</h2>
+      <p>This acceptance matrix is a proposed test plan, not a report of results. Execute it independently for each supported storage configuration.</p>
+      <div class="table">
+        <div><div>Case</div><div>Required evidence before acceptance</div></div>
+        <div><div>Baseline packet</div><div>Correct data, readable requester file and matching DoR in the assigned task</div></div>
+        <div><div>Optional upload omitted</div><div>Task opens without stale files from another request</div></div>
+        <div><div>Required evidence absent</div><div>Business review is blocked or routed for correction, according to the agreed policy</div></div>
+        <div><div>Reviewer changes reason</div><div>Output data reflects the change; the designated final DoR agrees</div></div>
+        <div><div>Reviewer adds file</div><div>New file persists in the intended collection; requester evidence remains identifiable</div></div>
+        <div><div>Wrong or inaccessible mapping</div><div>Incomplete packet is detected, not approved because the task exists</div></div>
+        <div><div>Task completed</div><div>Expected route selected; next step reads the accepted outputs</div></div>
+      </div>
+      <p>Record the model revision, storage mode, field mappings and observed evidence with each run. A handoff is accepted only when the next authorized participant can use the coherent packet, not merely when submission returns or a notification arrives.</p>
+      <h2>Sources and related drafts</h2>
+      <p>The two official guides linked above were checked for submission destinations, Assign Task types, variable data types, DoR conditions and external-storage restrictions. Product verification remains outstanding.</p>
+      <ul>
+        <li><a href="/blog/custom-submit-contract">Define an explicit custom-submit failure contract</a></li>
+        <li><a href="/blog/foundation-accessibility-regression">Regression-test conditional Foundation forms</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

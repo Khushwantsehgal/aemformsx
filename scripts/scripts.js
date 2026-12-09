@@ -162,6 +162,14 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  const { classList } = document.body;
+  const isEditorial = classList.contains('forms-article') || classList.contains('forms-author');
+  if (classList.contains('forms-blog') || isEditorial) {
+    classList.add('forms-blog-shell');
+    const styles = ['blog'];
+    if (isEditorial) styles.push('editorial');
+    await Promise.all(styles.map((style) => loadCSS(`${window.hlx.codeBasePath}/styles/${style}.css`)));
+  }
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);

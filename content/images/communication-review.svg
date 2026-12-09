@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="412" viewBox="0 0 640 412" role="img" aria-labelledby="title">
+  <title id="title">Communication creation, data binding and PDF review</title>
+  <rect width="640" height="412" fill="#f3effa"/>
+  <g fill="#fff" stroke="#6b45a0" stroke-width="2">
+    <rect x="54" y="120" width="140" height="172" rx="8"/>
+    <rect x="250" y="120" width="140" height="172" rx="8"/>
+    <rect x="446" y="120" width="140" height="172" rx="8"/>
+  </g>
+  <g fill="none" stroke="#6b45a0" stroke-width="3">
+    <path d="M78 150h90m-90 18h68m-68 18h90m-90 18h68m-68 18h90M274 150h90m-90 18h68"/>
+    <rect x="274" y="191" width="92" height="34" rx="3" fill="#eee7f7"/>
+    <path d="M474 150h85m-85 18h64m-64 18h85m-85 18h64m-50 24 11 11 22-25M204 205h34m-10-8 10 8-10 8m172-8h34m-10-8 10 8-10 8"/>
+  </g>
+  <g fill="#4e2e77" font-family="Arial, sans-serif" font-size="17" text-anchor="middle">
+    <text x="124" y="270">Create</text>
+    <text x="320" y="270">Bind</text>
+    <text x="516" y="270">Review PDF</text>
+  </g>
+</svg>

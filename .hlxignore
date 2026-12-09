@@ -6,3 +6,7 @@ package.json
 package-lock.json
 test/*
 sync-block-collection.sh
+
+content/**/*.html
+content/**/.*
+*.log

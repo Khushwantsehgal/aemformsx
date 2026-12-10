@@ -42,7 +42,7 @@
       "id": "sakshi-arora",
       "name": "Sakshi Arora",
       "path": "/authors/sakshi-arora",
-      "designation": "Designation pending",
+      "designation": "Computer Scientist at Adobe",
       "image": "/content/images/writers/sakshi-arora.webp",
       "imageAlt": "Portrait of Sakshi Arora",
       "bio": "Forms Blog writer."
@@ -51,7 +51,7 @@
       "id": "neeraj-garg",
       "name": "Neeraj Garg",
       "path": "/authors/neeraj-garg",
-      "designation": "Designation pending",
+      "designation": "Computer Scientist at Adobe",
       "image": "/content/images/writers/neeraj-garg.webp",
       "imageAlt": "Portrait of Neeraj Garg",
       "bio": "Forms Blog writer."
@@ -78,7 +78,7 @@
       "id": "vijay-kumar-jalagiri",
       "name": "Vijay Kumar Jalagiri",
       "path": "/authors/vijay-kumar-jalagiri",
-      "designation": "Designation pending",
+      "designation": "Senior Engineering Manager",
       "image": "/content/images/writers/vijay-kumar-jalagiri.webp",
       "imageAlt": "Portrait of Vijay Kumar Jalagiri",
       "bio": "Forms Blog writer. No articles assigned yet."
@@ -87,10 +87,10 @@
       "id": "arneh-jain",
       "name": "Arneh Jain",
       "path": "/authors/arneh-jain",
-      "designation": "Designation pending",
+      "designation": "Computer Scientist at Adobe",
       "image": "/content/images/writers/arneh-jain.webp",
       "imageAlt": "Portrait of Arneh Jain",
-      "bio": "Forms Blog writer. No articles assigned yet."
+      "bio": "Forms Blog writer."
     }
   ],
   "articles": [
@@ -101,7 +101,7 @@
       "description": "Use a synthetic onboarding brief to review generated fields, conditional rules and submission settings in Coworker, with clear manual checks.",
       "category": "Coworker / Adaptive Forms",
       "tags": ["Adaptive Forms", "Coworker", "Rule Editor", "Form Data Model"],
-      "authorId": "neeraj-garg",
+      "authorId": "arneh-jain",
       "status": "published",
       "publishedAt": "2026-12-09",
       "version": 1,

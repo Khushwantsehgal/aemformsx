@@ -2,7 +2,7 @@ import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
-const isDesktop = window.matchMedia('(min-width: 900px)');
+const isDesktop = window.matchMedia('(min-width: 1200px)');
 
 /**
  * Closes the open nav dropdown (desktop) or the nav menu (mobile) on Escape
@@ -117,6 +117,14 @@ export default async function decorate(block) {
 
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
+    navSections.querySelectorAll('a[href]').forEach((anchor) => {
+      const url = new URL(anchor.href);
+      if (url.origin !== window.location.origin) return;
+      const path = window.location.pathname.replace(/\/$/, '');
+      const target = url.pathname.replace(/\/$/, '');
+      if (path === target) anchor.setAttribute('aria-current', 'page');
+      else if (target && path.startsWith(`${target}/`)) anchor.setAttribute('aria-current', 'true');
+    });
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
       const subList = navSection.querySelector(':scope > ul');
       if (!subList) return;

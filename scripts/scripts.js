@@ -164,15 +164,21 @@ async function loadEager(doc) {
   decorateTemplateAndTheme();
   const { classList } = document.body;
   const isEditorial = classList.contains('forms-article') || classList.contains('forms-author');
-  if (classList.contains('forms-blog') || isEditorial) {
+  const isCollection = classList.contains('forms-collection');
+  if (classList.contains('forms-blog') || isEditorial || isCollection) {
     classList.add('forms-blog-shell');
     const styles = ['blog'];
     if (isEditorial) styles.push('editorial');
+    if (isCollection) styles.push('collection');
     await Promise.all(styles.map((style) => loadCSS(`${window.hlx.codeBasePath}/styles/${style}.css`)));
   }
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    if (classList.contains('forms-article')) {
+      const { default: decorateArticle } = await import('./article.js');
+      await decorateArticle(main);
+    }
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
@@ -196,6 +202,8 @@ async function loadLazy(doc) {
 
   const main = doc.querySelector('main');
   await loadSections(main);
+  const related = main.querySelector('.article-related');
+  if (related) related.hidden = false;
 
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;

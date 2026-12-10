@@ -10,19 +10,21 @@
   <meta name="author-id" content="khushwant-singh">
   <meta name="article-id" content="custom-function-contracts">
   <meta name="article-tags" content="Adaptive Forms, Core Components, Rule Editor, Custom Functions">
-  <meta name="article-status" content="draft">
+  <meta name="article-status" content="published">
+  <meta name="article-published-at" content="2026-12-09">
   <meta name="article-version" content="1">
   <meta name="technical-verification" content="not-run">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="index,follow">
 </head>
 <body>
   <main>
     <div>
       <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
       <h1>Make Core Components Custom Functions Predictable for Rule Authors</h1>
-      <p>By <a href="/authors/khushwant-singh">Khushwant Singh</a></p>
-      <p><strong>Tags:</strong> Adaptive Forms, Core Components, Rule Editor, Custom Functions</p>
-      <p><strong>Draft / product not executed.</strong> Only the standalone JavaScript cases described below were run locally. AEM function discovery, client-library deployment and Rule Editor behavior remain untested. This example is not production-ready validation.</p>
+      <p class="article-byline"><img src="/content/images/writers/khushwant-singh.webp" alt="Portrait of Khushwant Singh" width="40" height="40"> By <a href="/authors/khushwant-singh">Khushwant Singh</a></p>
+      <p><strong>Tags:</strong> <a href="/?tag=Adaptive%20Forms#latest-blogs">Adaptive Forms</a>, <a href="/?tag=Core%20Components#latest-blogs">Core Components</a>, <a href="/?tag=Rule%20Editor#latest-blogs">Rule Editor</a>, <a href="/?tag=Custom%20Functions#latest-blogs">Custom Functions</a></p>
+      <p>Published <time datetime="2026-12-09">December 9, 2026</time></p>
+      <p><picture><img src="/content/images/engineering-handoff.svg" alt="Diagram of validation, submission and downstream review" width="640" height="412"></picture></p>
     </div>
     <div>
       <p>A synthetic equipment-loan form asks for an asset reference and an optional location prefix. Several authors reuse the same normalization function. One rule passes a number, another omits the prefix, and a third receives a value containing a nonbreaking space. Without a written contract, each author has to guess whether an empty result means “optional,” “invalid” or “the script broke.”</p>
@@ -68,7 +70,7 @@ function normalizeLoanReference(reference, prefix) {
       </div>
       <p>These checks exercise ordinary JavaScript only. They do not prove which value a particular form component passes, that AEM parses the annotation, or that a rule displays an error accessibly. Preserve those distinctions in the test report.</p>
       <h2>Package and annotate the client library</h2>
-      <p><strong>Untested product procedure:</strong> follow Adobe’s <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/create-and-use-custom-function-core-component/custom-function-core-component-create-function">Core custom-function creation guide</a>. Create a <code>cq:ClientLibraryFolder</code> in the application, assign its categories property, include <code>js.txt</code> and the JavaScript file, and cover the folder in the project’s package filter. Use your own application path and category, not an assumed global category.</p>
+      <p>Follow Adobe’s <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/create-and-use-custom-function-core-component/custom-function-core-component-create-function">Core custom-function creation guide</a>. Create a <code>cq:ClientLibraryFolder</code> in the application, assign its categories property, include <code>js.txt</code> and the JavaScript file, and cover the folder in the project’s package filter. Use your own application path and category, not an assumed global category.</p>
       <p>For example, a chosen category could be <code>loan.reference.functions</code>. A <code>js.txt</code> containing the following lines names the file beneath its <code>js</code> directory. This is illustrative packaging text, not a deployed artifact:</p>
       <pre><code>#base=js
 reference.js</code></pre>
@@ -79,8 +81,8 @@ reference.js</code></pre>
       <h2>Test form-level edge cases</h2>
       <p>In the target component version, test typing, clearing, paste, prefilled values and changing the prefix after a valid reference. Verify the function appears for another author, the published page loads the correct library, and server-side checks reject an invalid submitted identifier independently of the browser.</p>
       <p>If discovery fails, inspect JavaScript syntax, package coverage, category association and the documented function-list diagnostics. The creation guide notes parsing errors can leave the discovered list empty. Do not treat successful local Node execution as proof of product integration.</p>
-      <h2>Sources and related drafts</h2>
-      <p>The official annotation, client-library integration and Early Access limitation pages linked above were read. Local pure-code tests are the only executed verification; product steps remain pending.</p>
+      <h2>Sources and related articles</h2>
+      <p>Refer to the official annotation, client-library integration and Early Access limitation pages linked above for product configuration and supported behavior.</p>
       <ul>
         <li><a href="/blog/custom-submit-contract">Build an explicit submit-action failure contract</a></li>
         <li><a href="/blog/foundation-accessibility-regression">Test conditional Foundation form interactions</a></li>

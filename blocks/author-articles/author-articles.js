@@ -37,11 +37,12 @@ function articleList(articles) {
 function profile(data, authorId) {
   const { drafts, published } = getAuthorArticles(data, authorId);
   const content = document.createDocumentFragment();
-  content.append(element('p', `${drafts.length + published.length} authored articles / ${published.length} published / ${drafts.length} drafts`, 'author-articles-counts'));
+  content.append(element('p', `${published.length} published articles${drafts.length ? ` / ${drafts.length} drafts` : ''}`, 'author-articles-counts'));
   [
-    ['Published articles', published, 'No articles have been approved and marked as published for this writer.'],
+    ['Published articles', published, 'No published articles yet.'],
     ['Draft articles', drafts, 'No drafts are listed for this writer.'],
   ].forEach(([title, articles, empty]) => {
+    if (title === 'Draft articles' && !articles.length) return;
     content.append(element('h2', `${title} (${articles.length})`));
     content.append(articles.length ? articleList(articles) : element('p', empty, 'author-articles-empty'));
   });
@@ -67,7 +68,7 @@ function directory(data) {
       heading,
       element('p', author.designation, 'author-articles-designation'),
       element('p', author.bio),
-      element('p', `${published.length} published / ${drafts.length} drafts`, 'author-articles-meta'),
+      element('p', `${published.length} published${drafts.length ? ` / ${drafts.length} drafts` : ''}`, 'author-articles-meta'),
     );
     item.append(portrait, details);
     list.append(item);

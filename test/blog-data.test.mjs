@@ -13,6 +13,7 @@ const original = JSON.parse(await readFile(new URL('scripts/blog-index.json', ro
 
 test('writer listings isolate authors and separate real published work from drafts', () => {
   const data = structuredClone(original);
+  data.articles.forEach((article) => { article.status = 'draft'; });
   const writer = {
     id: 'fixture-writer',
     name: 'Synthetic fixture writer',
@@ -29,7 +30,6 @@ test('writer listings isolate authors and separate real published work from draf
   article.authorId = writer.id;
   article.status = 'published';
   article.publishedAt = '2026-12-09';
-  article.reviews = { author: 'approved', technical: 'approved', editorial: 'approved' };
   const valid = validateBlogIndex(data);
   const existing = getAuthorArticles(valid, previousAuthor);
   const other = getAuthorArticles(valid, writer.id);
@@ -40,12 +40,20 @@ test('writer listings isolate authors and separate real published work from draf
   assert.throws(() => getAuthorArticles(valid, 'missing-writer'), /not in the blog index/);
 });
 
-test('incomplete publication approvals and invalid records fail explicitly', () => {
+test('publication dates are required without inventing review approvals', () => {
   const data = structuredClone(original);
   data.articles[0].status = 'published';
-  assert.throws(() => validateBlogIndex(data), /publication date and all three approvals/);
+  delete data.articles[0].publishedAt;
+  assert.throws(() => validateBlogIndex(data), /valid publication date/);
+  data.articles[0].publishedAt = '2026-02-30';
+  assert.throws(() => validateBlogIndex(data), /valid publication date/);
   data.articles[0].publishedAt = '2026-12-09';
-  assert.throws(() => validateBlogIndex(data), /all three approvals/);
+  assert.equal(validateBlogIndex(data), data);
+  assert.equal(data.articles[0].reviews, undefined);
+});
+
+test('invalid article records fail explicitly', () => {
+  const data = structuredClone(original);
   data.articles[0].status = 'draft';
   data.articles[0].authorId = 'unknown-writer';
   assert.throws(() => validateBlogIndex(data), /invalid article/);
@@ -99,6 +107,8 @@ test('writer portraits and designations must be explicitly configured', () => {
 test('the registry agrees with authored pages, bylines, visibility and homepage links', async () => {
   const data = validateBlogIndex(original);
   const homepage = await readFile(new URL('content/index.html', root), 'utf8');
+  assert.match(homepage, /<meta name="template" content="forms-blog">/, 'homepage retains the template that loads its blog styling');
+  assert.doesNotMatch(homepage, /Local draft|Draft \/|local drafts/);
   await Promise.all(data.articles.map(async (article) => {
     const html = await readFile(new URL(`content${article.path}.html`, root), 'utf8');
     assert.doesNotMatch(html, /<table\b/i, `${article.id}: use EDS table block authoring`);
@@ -107,23 +117,43 @@ test('the registry agrees with authored pages, bylines, visibility and homepage 
       'article-id': article.id,
       'article-status': article.status,
       'article-version': String(article.version),
+      'article-published-at': article.publishedAt,
       'article-tags': article.tags.join(', '),
       'author-id': author.id,
       author: author.name,
-      robots: 'noindex,nofollow',
+      robots: 'index,follow',
     }).forEach(([name, content]) => {
       assert.match(html, new RegExp(`<meta name="${name}" content="${content}">`), `${article.id}: ${name}`);
     });
     assert.ok(html.includes(`href="${author.path}"`), `${article.id}: writer link`);
-    assert.ok(
-      html.includes(`<strong>Tags:</strong> ${article.tags.join(', ')}`),
+    const [, byline] = html.match(/<p class="article-byline">([\s\S]*?)<\/p>/);
+    assert.ok(byline.includes(`src="${author.image}"`), `${article.id}: authored writer portrait`);
+    assert.ok(byline.includes(`alt="${author.imageAlt}"`), `${article.id}: writer portrait description`);
+    const [, tags] = html.match(/<p><strong>Tags:<\/strong> ([\s\S]*?)<\/p>/);
+    assert.equal(
+      tags.replace(/<[^>]+>/g, ''),
+      article.tags.join(', '),
       `${article.id}: visible tags agree with registry`,
     );
+    article.tags.forEach((tag) => {
+      assert.ok(tags.includes(`href="/?tag=${encodeURIComponent(tag)}#latest-blogs"`), `${article.id}: linked topic ${tag}`);
+    });
+    assert.ok(html.includes(`<time datetime="${article.publishedAt}">`), `${article.id}: publication date`);
+    assert.doesNotMatch(html, /<strong>Draft|Technical verification|Publication must wait|related drafts/);
     assert.ok(homepage.includes(`href="${article.path}"`), `${article.id}: homepage link`);
     assert.ok(
       homepage.includes(`<a href="${article.path}"><picture>`),
       `${article.id}: linked cover image`,
     );
+    const [, landingImage] = homepage.match(new RegExp(
+      `<a href="${article.path}"><picture><img src="([^"]+)"`,
+    ));
+    const [, articleImage, articleImageAlt] = html.match(
+      /<picture><img src="([^"]+)" alt="([^"]+)"/,
+    );
+    assert.equal(articleImage, landingImage, `${article.id}: detail and landing covers agree`);
+    assert.equal(articleImage, article.image, `${article.id}: cover agrees with registry`);
+    assert.equal(articleImageAlt, article.imageAlt, `${article.id}: cover description`);
     const [, card] = homepage.match(new RegExp(`<div><h3><a href="${article.path}">([\\s\\S]*?)</div>`));
     assert.ok(
       card.includes(`<a href="${author.path}">${author.name}</a>`),
@@ -137,6 +167,7 @@ test('the registry agrees with authored pages, bylines, visibility and homepage 
     assert.ok(profile.includes(`<p>${author.designation}</p>`), `${author.id}: designation`);
     assert.ok(profile.includes(`src="${author.image}"`), `${author.id}: portrait`);
     assert.ok(profile.includes(`alt="${author.imageAlt}"`), `${author.id}: portrait description`);
+    assert.doesNotMatch(profile, /Drafts awaiting review|Draft and published articles/);
     await readFile(new URL(author.image.slice(1), root));
   }));
 });

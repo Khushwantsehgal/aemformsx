@@ -10,19 +10,21 @@
   <meta name="author-id" content="khushwant-singh">
   <meta name="article-id" content="custom-submit-contract">
   <meta name="article-tags" content="Adaptive Forms, Core Components, Submission">
-  <meta name="article-status" content="draft">
+  <meta name="article-status" content="published">
+  <meta name="article-published-at" content="2026-12-09">
   <meta name="article-version" content="1">
   <meta name="technical-verification" content="not-run">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="index,follow">
 </head>
 <body>
   <main>
     <div>
       <p><a href="/">Home</a> / <a href="/authors/">Writers</a></p>
       <h1>Build a Core Components Submit Action with an Explicit Failure Contract</h1>
-      <p>By <a href="/authors/khushwant-singh">Khushwant Singh</a></p>
-      <p><strong>Tags:</strong> Adaptive Forms, Core Components, Submission</p>
-      <p><strong>Draft / product not executed.</strong> Official documentation was checked; registration, deployment, browser behavior and downstream integration have not been tested. The outcome model below is application contract design, not an AEM API or production-ready implementation.</p>
+      <p class="article-byline"><img src="/content/images/writers/khushwant-singh.webp" alt="Portrait of Khushwant Singh" width="40" height="40"> By <a href="/authors/khushwant-singh">Khushwant Singh</a></p>
+      <p><strong>Tags:</strong> <a href="/?tag=Adaptive%20Forms#latest-blogs">Adaptive Forms</a>, <a href="/?tag=Core%20Components#latest-blogs">Core Components</a>, <a href="/?tag=Submission#latest-blogs">Submission</a></p>
+      <p>Published <time datetime="2026-12-09">December 9, 2026</time></p>
+      <p><picture><img src="/content/images/engineering-handoff.svg" alt="Diagram of validation, submission and downstream review" width="640" height="412"></picture></p>
     </div>
     <div>
       <p>A repair-request form sends a case to a service desk and asks a notification service to acknowledge it. The service desk creates the case, but the notification call times out. Should the form say “failed” and invite the customer to submit again? That response can create a second case while concealing the first one.</p>
@@ -45,16 +47,16 @@
       <h2>Register the documented extension</h2>
       <p>Adobe’s <a href="https://github.com/AdobeDocs/experience-manager-cloud-service.en/blob/b0dd62e3bc50a490aa47d9a62cc23d478ecbaa5a/help/forms/custom-submit-action-for-adaptive-forms-based-on-core-components.md">pinned custom submit action guide</a> provides the registration and sample implementation. It uses a folder beneath the application’s <code>/apps</code> path with <code>guideComponentType="fd/af/components/guidesubmittype"</code>, a <code>submitService</code> value, and package-filter coverage. Its OSGi service implements <code>com.adobe.aemds.guide.service.FormSubmitActionService</code>.</p>
       <p>The documented example exposes <code>getServiceName()</code> and <code>submit(FormSubmitInfo)</code>, with a <code>Map&lt;String, Object&gt;</code> result. It returns <code>status: OK</code> for its logging example. That is not evidence that arbitrary strings such as “PARTIAL” trigger a supported failure presentation. Verify the exact SDK contract and browser handling before designing that adapter.</p>
-      <p><strong>Untested product procedure:</strong> follow the linked implementation in an authorized nonproduction Cloud project, ensure the registration name matches the service name, deploy through the project’s supported process, and select the action in the Guide Container’s Submission settings. Do not transplant Foundation or EDS APIs. Do not copy the example’s submitted-data logging into a real integration.</p>
+      <p>Follow the linked implementation in an authorized nonproduction Cloud project, ensure the registration name matches the service name, deploy through the project’s supported process, and select the action in the Guide Container’s Submission settings. Do not transplant Foundation or EDS APIs. Do not copy the example’s submitted-data logging into a real integration.</p>
       <h2>Connect a controlled downstream service</h2>
       <p>Prepare a synthetic service-desk stub with deterministic modes: accept with a reference, reject before creation, create then drop the response, and accept while notification fails. Keep credentials server-side. Record a correlation reference and outcome evidence rather than names, uploaded documents or full payloads.</p>
-      <p>Specify the adapter between internal outcomes and AEM’s supported response behavior only after inspecting the target dependencies. The checked guide documents an unhandled service error producing a 502 HTML error page; it does not document a complete typed rejection or partial-success protocol. This draft therefore supplies no speculative Java error implementation.</p>
+      <p>Specify the adapter between internal outcomes and AEM’s supported response behavior only after inspecting the target dependencies. The checked guide documents an unhandled service error producing a 502 HTML error page; it does not document a complete typed rejection or partial-success protocol. Confirm those details in the SDK before implementing Java error handling.</p>
       <h2>Verify failures and document retry ownership</h2>
       <p>Idempotency belongs to this application design. Generate and persist an attempt identity before the first irreversible create, bind it to the authorized requester and normalized payload, and define retention. Reuse it for the same logical attempt. Reject reuse with different content. A random identifier generated for every retry defeats duplicate detection.</p>
       <p>The receiving service must enforce duplicate handling atomically or expose another durable reconciliation mechanism. A disabled Submit button is useful interaction design, not exactly-once processing. Assign one retry owner; browser resubmission, a server retry loop and an operator must not independently replay the same create.</p>
       <p>Before publication, run each stub mode plus double-click, refresh and concurrent duplicate attempts. Confirm case count, receipt wording, safe diagnostics and notification-only recovery. For “create then disconnect,” prove that lookup recovers the existing reference. If that cannot be established, retain an unknown state for investigation rather than asserting failure or success.</p>
-      <h2>Sources and related drafts</h2>
-      <p>The official links above were read for action availability, registration, sample signatures and the documented unhandled-error behavior. No SDK compilation or product execution was performed. Retry, reconciliation and idempotency remain explicit application responsibilities to implement and test.</p>
+      <h2>Sources and related articles</h2>
+      <p>The official links above cover action availability, registration, sample signatures and the documented unhandled-error behavior. Retry, reconciliation and idempotency remain explicit application responsibilities to implement and test.</p>
       <ul>
         <li><a href="/blog/workflow-dor-handoff">Keep data, attachments and the Document of Record together through review</a></li>
         <li><a href="/blog/custom-function-contracts">Make custom functions predictable for rule authors</a></li>

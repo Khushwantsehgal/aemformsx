@@ -41,6 +41,10 @@ async function addBlogFilters(block, list) {
   status.className = 'cards-filter-status';
   status.setAttribute('role', 'status');
   const inputs = [...fieldset.querySelectorAll('input')];
+  const tagButtons = [];
+  const initialTags = new URLSearchParams(window.location.search).getAll('tag');
+  getTaggedArticles(visibleData, initialTags);
+  inputs.forEach((input) => { input.checked = initialTags.includes(input.value); });
   const update = () => {
     const selected = inputs.filter((input) => input.checked).map((input) => input.value);
     const matches = new Set(getTaggedArticles(visibleData, selected).map((article) => article.id));
@@ -49,6 +53,13 @@ async function addBlogFilters(block, list) {
     summary.textContent = `Filter by tags${selected.length ? ` (${selected.length} selected)` : ''}`;
     status.textContent = `Showing ${matches.size} of ${entries.length} articles.`;
     if (!matches.size) status.textContent += ' No articles match these tags. Clear filters to see all articles.';
+    tagButtons.forEach(({ button, tag }) => {
+      button.setAttribute('aria-pressed', String(selected.includes(tag)));
+    });
+    const url = new URL(window.location.href);
+    url.searchParams.delete('tag');
+    selected.forEach((tag) => url.searchParams.append('tag', tag));
+    window.history.replaceState(window.history.state, '', url);
   };
   fieldset.addEventListener('change', update);
   clear.addEventListener('click', () => {
@@ -62,7 +73,19 @@ async function addBlogFilters(block, list) {
     tags.setAttribute('aria-label', 'Article tags');
     article.tags.forEach((tag) => {
       const item = document.createElement('li');
-      item.textContent = tag;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'cards-tag';
+      button.textContent = tag;
+      button.setAttribute('aria-label', `Filter articles by ${tag}`);
+      button.addEventListener('click', () => {
+        const selected = inputs.filter((input) => input.checked);
+        const clearSelection = selected.length === 1 && selected[0].value === tag;
+        inputs.forEach((input) => { input.checked = !clearSelection && input.value === tag; });
+        update();
+      });
+      tagButtons.push({ button, tag });
+      item.append(button);
       tags.append(item);
     });
     const body = card.querySelector('.cards-card-body');

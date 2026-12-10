@@ -127,7 +127,7 @@ export default async function decorateArticle(main) {
     const byline = paragraphs.find((p) => p.querySelector(`a[href="${author.path}"]`));
     const publication = paragraphs.find((p) => p.textContent.trim().startsWith('Published '));
     const tags = paragraphs.find((p) => p.querySelector('a[href*="?tag="]'));
-    const coverImage = header.querySelector('img');
+    const coverImage = paragraphs.find((p) => p !== byline && p.querySelector('img'))?.querySelector('img');
     const cover = coverImage?.closest('p') || coverImage?.closest('picture') || coverImage;
     header.classList.add('article-header');
     paragraphs[0]?.classList.add('article-breadcrumbs');
@@ -148,18 +148,22 @@ export default async function decorateArticle(main) {
     overview.append(metadata, element('p', 'article-description', article.description));
     const authorRow = element('div', 'article-author-row');
     const profile = element('div', 'article-author');
-    const portrait = element('img');
+    const portrait = byline?.querySelector('img') || element('img');
     portrait.src = author.image;
     portrait.alt = author.imageAlt;
     portrait.width = 40;
     portrait.height = 40;
+    const portraitContent = portrait.closest('picture') || portrait;
+    profile.append(portraitContent);
     const details = element('div');
-    if (byline) details.append(byline);
-    else details.append(link(author.path, author.name));
+    if (byline) {
+      byline.classList.remove('article-byline');
+      details.append(byline);
+    } else details.append(link(author.path, author.name));
     if (author.designation !== 'Designation pending') {
       details.append(element('p', 'article-author-designation', author.designation));
     }
-    profile.append(portrait, details);
+    profile.append(details);
     authorRow.append(profile, shareArticle(heading.textContent));
     heading.after(overview, authorRow);
     if (cover) {
@@ -167,7 +171,6 @@ export default async function decorateArticle(main) {
       authorRow.after(cover);
       coverImage.loading = 'eager';
       coverImage.setAttribute('fetchpriority', 'high');
-      if (new URL(coverImage.src).pathname.endsWith('.svg')) cover.classList.add('article-cover-diagram');
     }
     if (tags) {
       tags.classList.add('article-tags');

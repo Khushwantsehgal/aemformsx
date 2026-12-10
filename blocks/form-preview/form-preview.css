@@ -1,0 +1,68 @@
+.form-preview {
+  box-sizing: border-box;
+  max-width: 710px;
+  padding: 32px;
+  border-radius: 12px;
+  background: #f8f8f8;
+}
+
+.form-preview form {
+  display: grid;
+  gap: 24px;
+}
+
+.form-preview form > p {
+  margin: 0;
+  color: #505050;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.form-preview .form-preview-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.form-preview :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #959595;
+  border-radius: 4px;
+  background: #fff;
+  color: #292929;
+  font: inherit;
+  font-weight: 400;
+  line-height: 24px;
+  caret-color: #145ac4;
+}
+
+.form-preview textarea {
+  resize: vertical;
+}
+
+.form-preview .form-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-preview .form-preview-actions button {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.form-preview .form-preview-status {
+  min-height: 24px;
+}
+
+@media (width < 600px) {
+  .form-preview {
+    padding: 24px 20px;
+  }
+}

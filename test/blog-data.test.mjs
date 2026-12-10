@@ -107,6 +107,7 @@ test('writer portraits and designations must be explicitly configured', () => {
 test('the registry agrees with authored pages, bylines, visibility and homepage links', async () => {
   const data = validateBlogIndex(original);
   const homepage = await readFile(new URL('content/index.html', root), 'utf8');
+  assert.match(homepage, /<meta name="template" content="forms-blog">/, 'homepage retains the template that loads its blog styling');
   assert.doesNotMatch(homepage, /Local draft|Draft \/|local drafts/);
   await Promise.all(data.articles.map(async (article) => {
     const html = await readFile(new URL(`content${article.path}.html`, root), 'utf8');
@@ -125,6 +126,9 @@ test('the registry agrees with authored pages, bylines, visibility and homepage 
       assert.match(html, new RegExp(`<meta name="${name}" content="${content}">`), `${article.id}: ${name}`);
     });
     assert.ok(html.includes(`href="${author.path}"`), `${article.id}: writer link`);
+    const [, byline] = html.match(/<p class="article-byline">([\s\S]*?)<\/p>/);
+    assert.ok(byline.includes(`src="${author.image}"`), `${article.id}: authored writer portrait`);
+    assert.ok(byline.includes(`alt="${author.imageAlt}"`), `${article.id}: writer portrait description`);
     const [, tags] = html.match(/<p><strong>Tags:<\/strong> ([\s\S]*?)<\/p>/);
     assert.equal(
       tags.replace(/<[^>]+>/g, ''),

@@ -25,6 +25,36 @@ Navigation and footer content live in `content/nav.html` and `content/footer.htm
 Keep images in their existing block cells; the styling also supports the paragraph
 wrappers Studio generates around images.
 
+## Inspirations and Labs
+
+The shared navigation includes `/inspirations/` and `/labs/`, authored in
+`content/inspirations/index.html` and `content/labs/index.html`. Both use the
+`forms-collection` template, shared blog shell, and `styles/collection.css`.
+The navigation switches to its mobile menu below 1200px to accommodate all six
+links. Internal navigation marks the current page or collection.
+
+The initial Inspirations collection contains service-request, event-registration
+and feedback UI studies in `content/inspirations/adaptive-forms/`. These are
+browser-only examples, not AEM Adaptive Form packages, connected forms or
+downloadable AEM exports. Use synthetic data only. The `form-preview` block uses
+native required-field and email validation, shows a local confirmation preview,
+and supports resetting the form. It has no submission endpoint or entry storage.
+
+Each authored `form-preview` row has a label cell and a type cell (`text`,
+`email`, `select` or `textarea`). A select needs a third cell containing a list
+of choices. Fields are required unless the fourth cell contains `optional`;
+leave the third cell empty for an optional non-select field. Add samples under
+the adaptive-forms folder and link them from the Inspirations cards. Custom
+components, Interactive Communications, DoR PDFs, themes and design systems are
+explicitly marked as planned collections until real samples are added.
+
+Labs intentionally has an empty state: no experiments or access mechanism have
+been supplied. Add an authored entry only with an owner-provided description,
+stage, limitations, preview/access URL and feedback route. Do not imply that
+experimental work is production-ready, or collect access requests without an
+approved backend and data-handling policy. The official AEM Forms Early Access
+link is a separate program, not enrollment in this site's Labs.
+
 ## Articles and writers
 
 The ten articles in `content/blog/` are marked published, with December 9, 2026
@@ -39,12 +69,15 @@ The homepage keeps its two authored sections and its
 articles through authored links; the featured image is linked too.
 Article headers include an authored cover matching their landing-page card.
 Keep that image and the article's `image` and `imageAlt` registry fields in sync.
-The article template adds publication date, estimated reading time (200 words per
-minute), writer portrait, a Share control and a scrollable Related Stories list.
+Article bylines include the writer's portrait in the authored HTML. Keep its
+source and alternative text aligned with the author registry. The article
+template reuses that portrait and adds publication date, estimated reading time
+(200 words per minute), a Share control and a scrollable Related Stories list.
 Related stories show up to five other published articles, ranked by shared tags.
 The layout follows the Figma detail frame with a 954px header and 710px reading
-column; diagram covers are contained rather than cropped so their labels remain
-visible. Existing article sections and blocks remain authored content.
+column. Covers fill a 954:251 desktop banner without letterboxing and use a
+640:412 ratio on mobile. Keep important cover details near the center for the
+desktop crop. Existing article sections and blocks remain authored content.
 Sharing uses the device share sheet where supported, otherwise copies the link
 and announces the result. Article topic links remain below the article body.
 The new SVG covers are explanatory diagrams, not product screenshots.

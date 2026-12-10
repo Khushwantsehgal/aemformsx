@@ -180,7 +180,21 @@
   min-width: 0;
 }
 
-.forms-article .article-author img {
+.forms-article main .article-byline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.forms-article :is(.article-author, .article-byline) picture {
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.forms-article :is(.article-author, .article-byline) img {
+  display: block;
   flex-shrink: 0;
   width: 40px;
   height: 40px;
@@ -256,6 +270,8 @@
 
 .forms-article main .article-cover {
   margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
   line-height: 0;
 }
 
@@ -266,14 +282,10 @@
 .forms-article :is(.article-cover img, img.article-cover) {
   display: block;
   width: 100%;
-  height: 251px;
+  height: auto;
+  aspect-ratio: 954 / 251;
   border-radius: 8px;
   object-fit: cover;
-}
-
-.forms-article :is(.article-cover-diagram img, img.article-cover-diagram) {
-  background: #f4f6f8;
-  object-fit: contain;
 }
 
 .forms-article main .article-tags {
@@ -457,7 +469,6 @@
   }
 
   .forms-article :is(.article-cover img, img.article-cover) {
-    height: auto;
     aspect-ratio: 640 / 412;
   }
 

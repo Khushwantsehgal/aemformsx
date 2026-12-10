@@ -1,0 +1,128 @@
+.columns.collection > div {
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.columns.collection > div > div {
+  min-width: 0;
+}
+
+.forms-collection main {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 28px 80px;
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.forms-collection main > .section {
+  margin: 0;
+}
+
+.forms-collection main > .section + .section {
+  margin-top: 48px;
+}
+
+.forms-collection main > .section > div {
+  padding: 0;
+}
+
+.forms-collection main h1 {
+  margin: 16px 0 24px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 32px;
+}
+
+.forms-collection main h2 {
+  margin: 0 0 16px;
+  font-size: 25px;
+  line-height: 30px;
+}
+
+.forms-collection main h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.forms-collection main p {
+  max-width: 75ch;
+  margin: 0 0 20px;
+}
+
+.cards.collection p {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.forms-collection main > .section:first-child p:first-child {
+  font-size: 14px;
+}
+
+.forms-collection main > .section:first-child p:last-child {
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.forms-collection main li + li {
+  margin-top: 8px;
+}
+
+.forms-collection main a:not(.button) {
+  text-underline-offset: 4px;
+}
+
+.cards.collection > ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cards.collection > ul > li {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 1px 5px #0000001a;
+  overflow: hidden;
+}
+
+.cards.collection .cards-card-body {
+  margin: 0;
+  padding: 24px;
+}
+
+.cards.collection .cards-card-body > :last-child {
+  margin-bottom: 0;
+}
+
+.cards.collection h3 a {
+  color: inherit;
+}
+
+.columns.collection ul {
+  margin: 0;
+  padding-left: 24px;
+}
+
+@media (width < 900px) {
+  .cards.collection > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 600px) {
+  .forms-collection main {
+    padding: 24px 20px 56px;
+  }
+
+  .forms-collection main h1 {
+    font-size: 26px;
+  }
+
+  .cards.collection > ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

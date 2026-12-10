@@ -117,8 +117,11 @@ editing these records.
 
 The writer roster includes Khushwant Singh (Senior Lead), Pankaj Parashar,
 Sakshi Arora, Neeraj Garg, Anurag Sharma (Head of product) and
-Utkarsha Sharma (UX designer), plus Vijay Kumar Jalagiri and Arneh Jain.
-The last two writers have no assigned articles yet.
+Utkarsha Sharma (UX designer), plus Vijay Kumar Jalagiri (Senior Engineering Manager)
+and Arneh Jain.
+Sakshi Arora, Neeraj Garg and Arneh Jain are Computer Scientists at Adobe.
+Arneh Jain writes "From Brief to Reviewed Adaptive Form with Coworker."
+Vijay Kumar Jalagiri has no assigned articles yet.
 Designations not supplied are shown as pending.
 Author records include `designation`, `image` and `imageAlt`; keep those fields
 consistent with the authored profile header. User-supplied portraits are stored
